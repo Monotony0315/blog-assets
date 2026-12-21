@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>tistory copy helper</title>
+<style>body{font-family:sans-serif;padding:20px} button{display:block;margin:8px 0;padding:10px 16px;font-size:16px}</style></head>
+<body><h1>copy helper</h1><button id="b1" data-src="https://raw.githubusercontent.com/Monotony0315/blog-assets/2ae7f49/tistory-html/2026-12-22/p1.txt">copy p1</button> <button id="b2" data-src="https://raw.githubusercontent.com/Monotony0315/blog-assets/2ae7f49/tistory-html/2026-12-22/p2.txt">copy p2</button> <button id="b3" data-src="https://raw.githubusercontent.com/Monotony0315/blog-assets/2ae7f49/tistory-html/2026-12-22/p3.txt">copy p3</button> <button id="b4" data-src="https://raw.githubusercontent.com/Monotony0315/blog-assets/2ae7f49/tistory-html/2026-12-22/p4.txt">copy p4</button> <button id="b5" data-src="https://raw.githubusercontent.com/Monotony0315/blog-assets/2ae7f49/tistory-html/2026-12-22/p5.txt">copy p5</button> <button id="b6" data-src="https://raw.githubusercontent.com/Monotony0315/blog-assets/2ae7f49/tistory-html/2026-12-22/p6.txt">copy p6</button> <button id="b7" data-src="https://raw.githubusercontent.com/Monotony0315/blog-assets/2ae7f49/tistory-html/2026-12-22/p7.txt">copy p7</button> <button id="b8" data-src="https://raw.githubusercontent.com/Monotony0315/blog-assets/2ae7f49/tistory-html/2026-12-22/p8.txt">copy p8</button> 
+<p id="st">ready</p>
+<script>
+document.querySelectorAll('button').forEach(function(b){
+  b.addEventListener('click', async function(){
+    try {
+      const r = await fetch(b.dataset.src);
+      const t = await r.text();
+      await navigator.clipboard.writeText(t);
+      document.getElementById('st').textContent = b.textContent + ' copied ' + t.length;
+    } catch(e) { document.getElementById('st').textContent = 'ERR ' + e; }
+  });
+});
+</script></body></html>
