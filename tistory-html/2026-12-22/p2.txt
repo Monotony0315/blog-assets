@@ -1,0 +1,717 @@
+<!-- SEO 제목(플랫폼 제목칸에 그대로): Claude Code 2.1.353 업데이트 | MCP 스킬 GA·스택 리뷰·파라미터 권한 -->
+<!-- SEO 메타설명: 2026년 12월 18일 UTC 나온 Claude Code 2.1.353과 하루 전 2.1.352를 공식 체인지로그와 문서로 정리했어요. MCP 서버 스킬 정식 출시(GA) 조건과 Skill(mcp__*) 규칙, /code-review --stack 스택 브랜치 리뷰, MCP 도구 파라미터 단위 deny·ask 규칙, 멀티 레포 /diff 탭, sandbox.network.allowLocalPorts, Ghostty·kitty 전체화면 썸네일 환경변수, /rewind·auto mode·Opus 4.1 퇴역 경고까지 담았어요. -->
+<!-- SEO 키워드(태그칸 10개까지): Claude Code 2.1.353, Claude Code 업데이트, Claude Code MCP 스킬, MCP 서버 스킬 GA, Claude Code 스택 리뷰, code-review --stack, MCP 파라미터 권한, sandbox.network.allowLocalPorts, CLAUDE_CODE_IMAGE_THUMBNAILS, Claude Code 변경점 -->
+<!-- 직접 제작한 PNG 3장은 URL·인라인 데이터로 넣지 않았어요. 본문 자리표시 박스 자리에 티스토리 편집기에서 해당 PNG 를 올리고 박스만 지우면 돼요. (원본: output/2026-12-20/images/ · 공개 이미지 경로: 2026-12-20/images/) -->
+<div class="it-info-article" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; line-height: 1.85; color: #2d3748; max-width: 820px; margin: 0 auto; padding: 8px 4px 36px 4px; word-break: keep-all;">
+
+<div style="margin: 2px 0 0 0;">
+  <p style="margin: 0 0 14px 0;">
+    <span style="display: inline-block; padding: 6px 13px; border-radius: 999px; background: #ebf8ff; color: #2b6cb0; font-size: 0.76em; font-weight: 800; letter-spacing: 0.6px;">IT·AI</span>
+    <span style="display: inline-block; margin-left: 8px; font-size: 0.8em; color: #718096; letter-spacing: 0.4px;">2026. 12. 20.</span>
+  </p>
+  <h2 style="margin: 0 0 14px 0; font-size: 1.66em; font-weight: 800; line-height: 1.42; color: #1a202c; letter-spacing: -0.7px;">Claude Code 2.1.353 업데이트 | MCP 스킬 GA·스택 리뷰·파라미터 권한</h2>
+  <p style="margin: 0; font-size: 0.86em; color: #718096;">☕ 읽는 시간 약 8분 · 2026-12-20 공식 체인지로그·문서 기준 확인</p>
+</div>
+<div style="height: 1px; background: linear-gradient(90deg, #cbd5e1, rgba(203,213,225,0)); margin: 24px 0 30px 0;"></div>
+
+<div style="background-color: #f8fafc; border-left: 4px solid #3182ce; border-radius: 6px; padding: 18px 22px; margin: 0 0 26px 0;">
+  <p style="margin: 0; font-size: 1.07em; line-height: 2.0; color: #2d3748; letter-spacing: -0.2px;">2026년 12월 18일 17시 37분 UTC, Claude Code 2.1.353이 npm에 올라왔어요.<br>
+  한국 시간으로는 12월 19일 새벽 2시 37분이에요.<br>
+  하루 전인 12월 18일 0시 32분에는 2.1.352가 공개됐어요.<br>
+  이 두 판의 중심은 MCP 서버 스킬의 정식 출시(GA)와 스택 브랜치 리뷰예요.<br>
+  MCP 도구의 특정 파라미터만 막거나 묻는 권한 규칙도 settings 파일에 쓸 수 있게 됐어요.<br>
+  멀티 레포 /diff 탭, macOS 샌드박스 로컬 포트 설정, 전체화면 썸네일도 붙었어요.<br>
+  Opus 4.1 퇴역 경고와 /rewind·auto mode 회귀 수정도 함께 들어왔어요.<br>
+  저는 12월 20일 오전에 GitHub CHANGELOG와 공식 문서를 직접 대조했어요.<br>
+  새 기능을 제 세션에서 직접 눌러 본 화면은 아니에요.<br>
+  그래서 이 글은 공식 체인지로그와 문서에 적힌 범위까지만 다뤄요.</p>
+</div>
+
+<div style="background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 10px; padding: 20px 24px; margin: 26px 0;">
+  <p style="font-size: 1.12em; font-weight: 800; color: #1e3a8a; margin: 0 0 12px 0;">⚡ 바쁜 분들을 위한 3초 핵심 요약</p>
+  <ul style="margin: 0; padding-left: 20px; font-size: 1.01em; line-height: 1.85; color: #2d3748;">
+    <li style="margin: 0 0 10px 0; line-height: 1.85;"><strong style="color: #1e3a8a; font-weight: 800;">MCP 스킬 GA</strong> 서버가 주는 스킬이 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">server:skill</code> 이름으로 정식 지원돼요.</li>
+    <li style="margin: 0 0 10px 0; line-height: 1.85;"><strong style="color: #1e3a8a; font-weight: 800;">스택 리뷰</strong> <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/code-review --stack</code>이 쌓인 브랜치를 한 번에 봐요.</li>
+    <li style="margin: 0 0 10px 0; line-height: 1.85;"><strong style="color: #1e3a8a; font-weight: 800;">파라미터 권한</strong> <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">mcp__github__create_pull_request(repo:acme*)</code> 같은 deny·ask 규칙이에요.</li>
+    <li style="margin: 0 0 10px 0; line-height: 1.85;"><strong style="color: #1e3a8a; font-weight: 800;">멀티 레포 /diff</strong> 세션 저장소마다 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/diff</code> 탭이 따로 열려요.</li>
+    <li style="margin: 0 0 10px 0; line-height: 1.85;"><strong style="color: #1e3a8a; font-weight: 800;">샌드박스 포트</strong> macOS 샌드박스가 지정한 localhost 포트에 붙게 해요.</li>
+    <li style="margin: 0; line-height: 1.85;"><strong style="color: #1e3a8a; font-weight: 800;">퇴역 경고</strong> Opus 4.1은 Bedrock 2027년 1월 8일 퇴역을 미리 알려 줘요.</li>
+  </ul>
+</div>
+
+<p style="text-align:center; margin:0 0 8px;">[##_Image|kage@u51EZ/dJMcaaVowCc/AAAAAAAAAAAAAAAAAAAAAGQFw7zpAFl5785gGxf6i3-3O90tehn2oCd9V804ecPL/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=z%2FuzvrIq02bZYiwvP694zEnNOGE%3D|CDM|1.3|{"originWidth":1600,"originHeight":900,"style":"alignCenter","filename":"20261220-it-ai-cc353-cover.png"}_##]</p>
+<p style="text-align:center; font-size:0.9em; color:#64748b; margin:8px 0 28px;">Claude Code 2.1.353 업데이트 요약, 표지 카드</p>
+
+<div style="margin: 46px 0 18px 0;">
+  <h2 style="margin: 0; font-size: 1.36em; font-weight: 800; color: #2b6cb0; line-height: 1.5; letter-spacing: -0.4px; border-bottom: 2px solid #ebf8ff; padding-bottom: 10px;"><span style="display: inline-block; margin-right: 10px; padding: 4px 10px; border-radius: 8px; background: #2b6cb0; color: #ffffff; font-size: 0.6em; font-weight: 800; letter-spacing: 1px; vertical-align: 0.24em;">01</span>2.1.352와 2.1.353, 이틀 사이에 바뀐 것</h2>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">Claude Code 2.1.353은 2026년 12월 18일 17시 37분 UTC에 npm에 올라왔어요.<br>
+  한국 시간으로는 12월 19일 새벽 2시 37분이에요.<br>
+  GitHub 릴리스는 같은 날 20시 34분 UTC, 한국 12월 19일 5시 34분에 등록됐어요.<br>
+  바로 전 판인 2.1.352는 12월 17일 15시 32분 UTC에 올라왔어요.<br>
+  한국 시간으로는 12월 18일 0시 32분이에요.<br>
+  12월 20일 오전 9시 npm 기준으로 latest와 next는 2.1.353이에요.<br>
+  stable 채널은 2.1.352까지 올라와 있어요.<br>
+  제가 12월 17일 글에서 다룬 2.1.349~2.1.351 이후로 두 판이 더 나온 거예요.</p>
+<div style="overflow-x: auto; margin: 8px 0 28px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.7;">
+  <thead>
+    <tr>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 11%;">버전</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 28%;">한국 공개 시각</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 61%;">핵심 내용</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">2.1.352</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">12-18 00:32 npm · 03:35 GitHub</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/code-review --stack</code>, MCP 파라미터 deny·ask, 멀티 레포 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/diff</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">sandbox.network.allowLocalPorts</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">OTEL_LOG_TOOL_NAMES</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">2.1.353</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">12-19 02:37 npm · 05:34 GitHub</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">MCP 서버 스킬 GA, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">earlier_results</code>, 전체화면 썸네일·툴팁, Opus 4.1 퇴역 경고, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/rewind</code>·auto mode 수정</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">확인</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">12-20 09시 npm dist-tags</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">latest·next 2.1.353 / stable 2.1.352</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div style="background: #fffaf0; border-left: 4px solid #dd6b20; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #c05621;">공식 문서가 체인지로그를 따라오지 못한 항목이 있어요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;">2.1.352가 넣은 새 설정 몇 가지는 아직 공식 문서 본문에 없어요.<br>
+  MCP 파라미터 규칙과 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">sandbox.network.allowLocalPorts</code>가 그래요.<br>
+  permissions 문서는 settings 파일이 괄호 있는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">mcp__</code> 규칙을 건너뛴다고 적고 있어요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/code-review --stack</code>도 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/code-review</code> 문서 플래그 표에 아직 없어요.<br>
+  MCP 이벤트 30분 제한이 풀린 것도 2.1.352인데 MCP 문서는 그대로예요.<br>
+  이 글은 2.1.352·2.1.353 체인지로그 원문을 기준으로 쓰고, 문서와 어긋나는 곳은 따로 표시했어요.</p>
+</div>
+
+<div style="margin: 46px 0 18px 0;">
+  <h2 style="margin: 0; font-size: 1.36em; font-weight: 800; color: #2b6cb0; line-height: 1.5; letter-spacing: -0.4px; border-bottom: 2px solid #ebf8ff; padding-bottom: 10px;"><span style="display: inline-block; margin-right: 10px; padding: 4px 10px; border-radius: 8px; background: #2b6cb0; color: #ffffff; font-size: 0.6em; font-weight: 800; letter-spacing: 1px; vertical-align: 0.24em;">02</span>MCP 서버 스킬이 정식 출시(GA)됐어요, 어떻게 쓰고 누가 쓸 수 있나요</h2>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">2.1.353의 가장 큰 변화는 MCP 서버가 주는 스킬이 정식 출시(GA)된 거예요.<br>
+  스킬은 2.1.332에서 베타로 들어왔고, 24일 만에 GA로 바뀌었어요.<br>
+  서버가 도구 옆에 스킬을 함께 제공하면 Claude가 그 절차를 따라 작업해요.<br>
+  스킬 이름은 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">&lt;server&gt;:&lt;skill&gt;</code> 형식이에요.<br>
+  예를 들어 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">docs</code> 서버의 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">pdf</code> 스킬은 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/docs:pdf report.pdf</code>로 불러요.<br>
+  claude.ai 커넥터 스킬은 2.1.347 이상에서 쓸 수 있어요.<br>
+  커넥터와 플러그인 서버의 스킬에는 각각 접두사가 붙어요.<br>
+  스킬 찾기는 프롬프트에서 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/</code>를 치거나 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/skills</code>를 실행해요.</p>
+<div style="overflow-x: auto; margin: 8px 0 28px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.7;">
+  <thead>
+    <tr>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 16%;">조건</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 84%;">내용</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">계정</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">Pro·Max·Ultra는 바로 켜져요. Team·Enterprise는 조직이 켜기 전까지 꺼져 있어요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">API 키</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">API 키·Console 로그인은 켜져 있고, 이때 claude.ai 커넥터는 로드되지 않아요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">모델</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">Fable, Opus 4.8, Sonnet 5, Haiku 5.5 이상</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">연결</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">Anthropic 직접 연결과 기능 플래그 가져오기 필요, 커스텀 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">ANTHROPIC_BASE_URL</code>·<code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">apiKeyHelper</code>·<code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">ANTHROPIC_AUTH_TOKEN</code>은 미지원</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">표면</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">터미널·VS Code·Desktop 로컬·JetBrains·클라우드 세션 (<code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">claude -p</code>·GitHub Actions·SDK 제외)</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">버전</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">Claude Code 2.1.331 이상, 커넥터 스킬은 2.1.347 이상</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div style="background: #0f172a; border-radius: 10px; margin: 6px 0 24px 0; overflow-x: auto;">
+  <div style="padding: 10px 16px; border-bottom: 1px solid #1e293b; font-size: 0.74em; font-weight: 800; letter-spacing: 1.6px; color: #94a3b8;">MCP 스킬 불러오기와 규칙 예시</div>
+  <pre style="margin: 0; padding: 16px 18px; color: #e2e8f0; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 0.88em; line-height: 1.8; white-space: pre; overflow-x: auto;"><code><span style="color: #64748b;"># 터미널에서 스킬 목록 보기</span>
+/skills
+
+<span style="color: #64748b;"># docs 서버의 pdf 스킬 실행</span>
+/docs:pdf report.pdf
+
+<span style="color: #64748b;"># 서버 스킬 규칙 예시 — permissions 안에 하나만 골라 넣어요</span>
+"deny":  ["Skill(mcp__docs__*)"]
+"ask":   ["Skill(mcp__docs__*)"]
+"allow": ["Skill(mcp__docs__*)"]</code></pre>
+</div>
+<div style="overflow-x: auto; margin: 8px 0 28px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.7;">
+  <thead>
+    <tr>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 46%;">스킬 승인 규칙</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 54%;">규칙</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">서버 스킬 전부 차단(직접 입력 포함)</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">deny</code> · <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">Skill(mcp__docs__*)</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">pdf</code> 스킬만 차단</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">deny</code> · <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">Skill(docs:pdf)</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">스킬과 도구 모두 차단</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">deny</code> · <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">mcp__docs</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">불러올 때마다 묻기</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">ask</code> · <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">Skill(mcp__docs__*)</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">모든 버전 승인</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">allow</code> · <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">Skill(mcp__docs__*)</code> (사용자·관리 설정만, 커넥터·<code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">.mcp.json</code>·플러그인 서버 제외)</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">스킬을 처음 부를 때는 Manual이나 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">acceptEdits</code> 모드에서 승인 프롬프트가 떠요.<br>
+  터미널에서 'Allow this version'을 고르면 스킬 파일이 바뀔 때까지 다시 묻지 않아요.<br>
+  auto 모드에서는 분류기가 스킬을 읽지 않고 결정해요.<br>
+  서버 한 곳에 최대 100개 스킬이 보이고, 검사 대상 스킬은 16MiB·512파일 한도가 있어요.<br>
+  2027년 1월 21일부터 Team·Enterprise는 MCP 스킬이 기본으로 켜져요.<br>
+  조직에서 끄려면 관리 설정에서 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">disableDirectMcpSkills</code>를 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">true</code>로 두면 돼요.<br>
+  Bedrock·Vertex 같은 클라우드 제공자에서는 관리자가 켤 때까지 꺼져 있어요.</p>
+<div style="background: #fffaf0; border-left: 4px solid #dd6b20; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #c05621;">신뢰하는 서버만 붙이세요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;">공식 문서는 서버가 언제든 스킬을 바꿀 수 있고, 스킬이 코드 실행을 시킬 수 있다고 경고해요.<br>
+  Anthropic은 디렉터리 커넥터 일부만 검사하고, 직접 추가한 서버의 스킬은 검사하지 않아요.<br>
+  프롬프트 인젝션 경로가 하나 더 생기는 셈이라 모르는 서버의 스킬은 deny 규칙으로 막아 두는 편이 안전해요.</p>
+</div>
+
+<div style="margin: 46px 0 18px 0;">
+  <h2 style="margin: 0; font-size: 1.36em; font-weight: 800; color: #2b6cb0; line-height: 1.5; letter-spacing: -0.4px; border-bottom: 2px solid #ebf8ff; padding-bottom: 10px;"><span style="display: inline-block; margin-right: 10px; padding: 4px 10px; border-radius: 8px; background: #2b6cb0; color: #ffffff; font-size: 0.6em; font-weight: 800; letter-spacing: 1px; vertical-align: 0.24em;">03</span>/code-review --stack으로 쌓인 브랜치를 한 번에 리뷰해요</h2>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">2.1.352는 쌓아 올린 브랜치를 한 번에 리뷰하는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/code-review --stack</code>을 넣었어요.<br>
+  브랜치와 그 밑에 쌓인 브랜치까지 함께 리뷰하고, 발견을 브랜치별로 묶어 줘요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--comment</code>를 같이 쓰면 각 발견이 그 브랜치의 PR에 인라인 댓글로 올라가요.<br>
+  참고로 2.1.347부터는 Graphite나 git-town 스택을 감지해 부모 브랜치와 비교했어요.<br>
+  이제는 스택 전체를 한 번에 돌리고 결과를 브랜치별로 나눠 볼 수 있어요.<br>
+  리뷰는 별도 컨텍스트를 쓰는 백그라운드 서브에이전트에서 돌아요.</p>
+<div style="background: #0f172a; border-radius: 10px; margin: 6px 0 24px 0; overflow-x: auto;">
+  <div style="padding: 10px 16px; border-bottom: 1px solid #1e293b; font-size: 0.74em; font-weight: 800; letter-spacing: 1.6px; color: #94a3b8;">스택 브랜치 리뷰 명령</div>
+  <pre style="margin: 0; padding: 16px 18px; color: #e2e8f0; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 0.88em; line-height: 1.8; white-space: pre; overflow-x: auto;"><code><span style="color: #64748b;"># 쌓인 브랜치 전체 리뷰, 브랜치별로 묶어서 보고</span>
+/code-review --stack
+
+<span style="color: #64748b;"># 발견을 각 브랜치 PR에 인라인 댓글로 올리기</span>
+/code-review --stack --comment
+
+<span style="color: #64748b;"># nits·기존 버그까지 포함하고 effort 단계 지정</span>
+/code-review --stack high --include-nits --include-pre-existing
+
+<span style="color: #64748b;"># 스택 대신 특정 범위만 비교</span>
+/code-review main...my-feature</code></pre>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--stack</code>은 2.1.352 체인지로그에만 있고 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/code-review</code> 문서 플래그 표에는 아직 없어요.<br>
+  대신 기본 동작은 문서에서 확인할 수 있어요.<br>
+  대상 없이 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/code-review</code>를 치면 현재 브랜치의 커밋과 추적 중인 파일의 변경을 봐요.<br>
+  Graphite·git-town 스택을 감지하면 2.1.347 이상은 부모 브랜치와 비교해요.<br>
+  Opus 5.5·Fable 모델에서 max 미만 effort면 nits와 기존 버그를 기본으로 숨겨요.<br>
+  이때 보려면 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--include-nits</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--include-pre-existing</code>를 붙이면 돼요.<br>
+  문서에 따르면 이 기본값은 터미널과 2.1.347부터 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">claude -p</code>·SDK에 적용돼요.<br>
+  2.1.348부터는 VS Code·Desktop·클라우드 세션에도 적용돼요.</p>
+<div style="background: #ebf8ff; border-left: 4px solid #3182ce; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #2b6cb0;">--comment는 각 브랜치의 PR로 찾아가요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;">GitHub PR에 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--comment</code>를 쓰면 인라인 댓글이 달려요.<br>
+  GitLab MR이면 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">glab</code> CLI로 노트 하나가 달려요.<br>
+  스택 리뷰에서 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--comment</code>를 붙이면 발견마다 속한 브랜치의 PR로 흩어져 올라가요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--fix</code>를 붙이면 발견을 작업 트리에 바로 적용해요.</p>
+</div>
+<div style="background: #fffaf0; border-left: 4px solid #dd6b20; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #c05621;">--fix를 붙이면 /rewind가 못 되돌리는 파일이 생겨요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;">문서는 백그라운드 리뷰의 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--fix</code> 수정이 세션 체크포인트 밖에서 일어난다고 적어요.<br>
+  그래서 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/rewind</code>는 이미 대화에서 수정한 파일만 돌려놓고, 리뷰가 건드린 다른 파일은 남아요.<br>
+  프론트그라운드로 띄운 리뷰는 같은 턴에서 수정하니 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/rewind</code>가 되돌려요.<br>
+  확신이 없으면 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--fix</code> 전에 git으로 커밋해 두는 게 안전해요.</p>
+</div>
+
+<div style="margin: 46px 0 18px 0;">
+  <h2 style="margin: 0; font-size: 1.36em; font-weight: 800; color: #2b6cb0; line-height: 1.5; letter-spacing: -0.4px; border-bottom: 2px solid #ebf8ff; padding-bottom: 10px;"><span style="display: inline-block; margin-right: 10px; padding: 4px 10px; border-radius: 8px; background: #2b6cb0; color: #ffffff; font-size: 0.6em; font-weight: 800; letter-spacing: 1px; vertical-align: 0.24em;">04</span>MCP 도구도 파라미터 단위로 deny·ask 규칙을 쓸 수 있나요</h2>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">2.1.352는 settings 파일에서 MCP 도구의 특정 파라미터만 막거나 묻는 규칙을 지원해요.<br>
+  예를 들어 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">mcp__github__create_pull_request(repo:acme*)</code>처럼 쓰면 돼요.<br>
+  그 도구가 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">repo</code> 파라미터에 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">acme</code>로 시작하는 값을 넣을 때만 규칙이 걸려요.<br>
+  내장 도구의 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">Tool(param:value)</code> 문법을 MCP 도구까지 넓힌 거예요.<br>
+  allow 규칙은 예전처럼 도구별 지정 문법만 쓰고, 파라미터 일치로는 안 돼요.<br>
+  파라미터 값 하나만 안전하다고 그 호출 전체가 안전한 건 아니기 때문이에요.<br>
+  기존에는 같은 목적으로 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--disallowedTools</code>에 deny 규칙을 넘겼어요.</p>
+<div style="overflow-x: auto; margin: 8px 0 28px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.7;">
+  <thead>
+    <tr>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 48%;">규칙 예시</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 52%;">걸리는 호출</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">Agent(model:opus)</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">Opus 모델 티어를 요청한 Agent 호출</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">Bash(run_in_background:true)</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">백그라운드로 도는 Bash 호출</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">mcp__github__create_pull_request(repo:acme*)</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">repo</code>가 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">acme</code>로 시작하는 PR 생성 호출</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">mcp__db__query(env:prod)</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">env</code>가 정확히 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">prod</code>인 쿼리 호출 (예시)</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div style="background: #0f172a; border-radius: 10px; margin: 6px 0 24px 0; overflow-x: auto;">
+  <div style="padding: 10px 16px; border-bottom: 1px solid #1e293b; font-size: 0.74em; font-weight: 800; letter-spacing: 1.6px; color: #94a3b8;">settings.json에 MCP 파라미터 규칙 넣기</div>
+  <pre style="margin: 0; padding: 16px 18px; color: #e2e8f0; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 0.88em; line-height: 1.8; white-space: pre; overflow-x: auto;"><code>{
+  "permissions": {
+    "ask": [
+      "mcp__github__create_pull_request(repo:acme*)"
+    ],
+    "deny": [
+      "mcp__db__query(env:prod)"
+    ]
+  }
+}</code></pre>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">규칙을 쓸 때 지킬 점이 몇 가지 있어요.<br>
+  파라미터 이름은 도구 입력의 바로 아래 필드여야 하고, 객체·배열 안쪽은 못 봐요.<br>
+  규칙 하나에 파라미터 하나만 적을 수 있어요.<br>
+  값에는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">*</code> 와일드카드를 쓸 수 있고, 안 쓰면 정확히 같을 때만 걸려요.<br>
+  모델이 파라미터를 아예 안 보내면 어떤 규칙에도 안 걸려요.<br>
+  값은 정규화 전에 모델이 보낸 그대로 비교해요.<br>
+  그래서 별칭 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">opus</code>는 걸려도 전체 모델 ID는 안 걸려요.<br>
+  Bash의 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">command</code>처럼 도구의 본문 필드는 파라미터 규칙으로 못 막아요.</p>
+<div style="background: #fffaf0; border-left: 4px solid #dd6b20; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #c05621;">문서는 아직 예전 동작을 적고 있어요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;">12월 20일 기준 permissions 문서는 예전 동작을 그대로 적고 있어요.<br>
+  settings 파일이 괄호 있는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">mcp__</code> 규칙을 건너뛴다는 문장이에요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--disallowedTools</code>로만 된다는 문장도 그대로 남아 있어요.<br>
+  2.1.352 체인지로그가 settings 파일 지원을 먼저 발표했으니 문서가 뒤처진 상태로 보여요.<br>
+  규칙을 넣은 뒤 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">claude doctor</code>의 잘못된 설정 목록에 뜨면 버전과 문서 반영 시점을 함께 확인해요.</p>
+</div>
+<div style="background: #ebf8ff; border-left: 4px solid #3182ce; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #2b6cb0;">도구 단위 deny를 함께 둬요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">deny</code>는 파라미터가 맞을 때 호출 자체를 막고, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">ask</code>는 승인 질문을 띄워요.<br>
+  둘 다 파라미터가 빠진 호출은 잡지 못해요.<br>
+  그래서 위험한 MCP 도구는 도구 이름만으로 거는 deny 규칙을 함께 두는 게 좋아요.</p>
+</div>
+
+<p style="text-align:center; margin:0 0 8px;">[##_Image|kage@cUL8BG/dJMcafQdk41/AAAAAAAAAAAAAAAAAAAAAEnZsjjc24uGc1OQ5tIgw6pESq2K9oPMQQilNgVee5Js/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=l8LIdq8cB5iXiX6x9UB8gaMU9Wo%3D|CDM|1.3|{"originWidth":1600,"originHeight":900,"style":"alignCenter","filename":"20261220-it-ai-cc353-features.png"}_##]</p>
+<p style="text-align:center; font-size:0.9em; color:#64748b; margin:8px 0 28px;">2.1.352~2.1.353 핵심 기능과 MCP 권한 규칙 카드</p>
+
+
+<div style="margin: 46px 0 18px 0;">
+  <h2 style="margin: 0; font-size: 1.36em; font-weight: 800; color: #2b6cb0; line-height: 1.5; letter-spacing: -0.4px; border-bottom: 2px solid #ebf8ff; padding-bottom: 10px;"><span style="display: inline-block; margin-right: 10px; padding: 4px 10px; border-radius: 8px; background: #2b6cb0; color: #ffffff; font-size: 0.6em; font-weight: 800; letter-spacing: 1px; vertical-align: 0.24em;">05</span>멀티 레포 /diff 탭과 macOS 샌드박스 로컬 포트는 어떻게 쓰나요</h2>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">2.1.352는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/diff</code>에 세션 저장소별 탭을 넣었어요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/add-dir</code>로 추가한 저장소도 각각 탭이 생겨요.<br>
+  여러 저장소가 들어 있는 폴더에서 세션을 시작해도 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/diff</code>가 동작해요.<br>
+  2.1.353은 Claude가 만든 파일마다 빈 줄이 하나 더 세지던 문제를 고쳤어요.<br>
+  탭에서 긴 저장소 이름이 잘려 서로 같아 보이던 문제도 고쳤어요.</p>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">같은 판에 macOS 샌드박스용 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">sandbox.network.allowLocalPorts</code>도 생겼어요.<br>
+  샌드박스 안 명령이 지정한 localhost 포트에만 붙게 해 주는 설정이에요.<br>
+  문서에 이미 있는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">sandbox.network.allowLocalBinding</code>은 더 넓은 설정이에요.<br>
+  이쪽은 macOS 샌드박스 명령이 모든 localhost 포트에 붙고 포트를 열 수도 있게 해요.<br>
+  기본값은 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">false</code>이고 Linux·WSL2에서는 효과가 없어요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">allowLocalPorts</code>는 12월 20일 기준 설정 레퍼런스에 아직 없어 값을 단정하지 않았어요.</p>
+<div style="overflow-x: auto; margin: 8px 0 28px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.7;">
+  <thead>
+    <tr>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 30%;">설정</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 40%;">동작</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 30%;">비고</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">sandbox.network.allowLocalBinding</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">macOS 샌드박스가 localhost 모든 포트에 연결하고 포트도 열어요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">문서화됨, 기본 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">false</code>, Linux·WSL2 무효</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">sandbox.network.allowLocalPorts</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">macOS 샌드박스가 지정한 localhost 포트에만 연결해요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">2.1.352 체인지로그만, 설정 레퍼런스 미반영</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">sandbox.network.allowedDomains</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">바깥 도메인을 미리 허용해요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">도메인:포트</code> 접미사로 포트 제한 가능</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div style="background: #0f172a; border-radius: 10px; margin: 6px 0 24px 0; overflow-x: auto;">
+  <div style="padding: 10px 16px; border-bottom: 1px solid #1e293b; font-size: 0.74em; font-weight: 800; letter-spacing: 1.6px; color: #94a3b8;">settings.json 샌드박스 네트워크 예시</div>
+  <pre style="margin: 0; padding: 16px 18px; color: #e2e8f0; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 0.88em; line-height: 1.8; white-space: pre; overflow-x: auto;"><code>{
+  "sandbox": {
+    "network": {
+      "allowedDomains": ["github.com", "*.npmjs.org"],
+      "allowLocalBinding": true
+    }
+  }
+}</code></pre>
+</div>
+<div style="background: #ebf8ff; border-left: 4px solid #3182ce; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #2b6cb0;">탭이 생겨도 비교 기준은 저장소마다 기억돼요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/diff</code> 패널에서 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">Ctrl+X B</code>를 누르면 비교 기준이 돌아가요.<br>
+  이번 세션 변경, 커밋 안 한 변경 전체, 기본 브랜치와 갈라진 뒤 전체 순이에요.<br>
+  그 선택은 저장소별로 따로 기억돼요.<br>
+  패널은 전체화면 렌더링과 110컬럼 이상 터미널, git 저장소에서 2.1.287 이상이면 열려요.</p>
+</div>
+<div style="background: #fffaf0; border-left: 4px solid #dd6b20; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #c05621;">관리 설정 sandbox: false 회귀가 2.1.353에서 고쳐졌어요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;">2.1.352는 관리 설정의 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">sandbox</code> 값이 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">false</code>처럼 잘못되면 macOS에서 샌드박스가 켜졌어요.<br>
+  그때 모든 사이트가 막히는 회귀가 있었어요.<br>
+  2.1.353이 이 회귀를 고쳤어요.<br>
+  macOS에서 2.1.352를 쓰고 있다면 바로 2.1.353으로 올리는 게 좋아요.</p>
+</div>
+
+<div style="margin: 46px 0 18px 0;">
+  <h2 style="margin: 0; font-size: 1.36em; font-weight: 800; color: #2b6cb0; line-height: 1.5; letter-spacing: -0.4px; border-bottom: 2px solid #ebf8ff; padding-bottom: 10px;"><span style="display: inline-block; margin-right: 10px; padding: 4px 10px; border-radius: 8px; background: #2b6cb0; color: #ffffff; font-size: 0.6em; font-weight: 800; letter-spacing: 1px; vertical-align: 0.24em;">06</span>Ghostty·kitty 전체화면 썸네일, 환경변수 3종은 무엇인가요</h2>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">2.1.353은 전체화면 전사 화면에 이미지 썸네일을 넣었어요.<br>
+  Ghostty와 kitty에서 보이고, 클릭하면 크게 열려요.<br>
+  서드파티 제공자 세션에서는 빠져요.<br>
+  끄려면 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">CLAUDE_CODE_IMAGE_THUMBNAILS=0</code>을 넣어요.<br>
+  이 변수는 env-vars 문서에 2.1.346 이상으로 적혀 있어요.<br>
+  링크 주소를 보여 주는 툴팁과 버튼·링크 위 손가락 포인터도 생겼어요.<br>
+  툴팁은 전체화면에서, 손가락 포인터는 Ghostty·kitty·foot에서 보여요.</p>
+<div style="overflow-x: auto; margin: 8px 0 28px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.7;">
+  <thead>
+    <tr>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 18%;">항목</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 42%;">바뀐 점</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 40%;">끄기·비고</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">이미지 썸네일</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">Ghostty·kitty 전체화면에서 클릭해 확대</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">CLAUDE_CODE_IMAGE_THUMBNAILS=0</code>, 서드파티 제외</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">링크 툴팁</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">전체화면에서 호버 시 링크 주소 표시</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">서드파티 제공자 제외</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">손가락 포인터</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">Ghostty·kitty·foot에서 버튼·링크 위에 표시</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">서드파티 제공자 제외</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">대화창 흐림</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/model</code> 같은 대화창이 열리면 전사 화면을 어둡게</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">CLAUDE_CODE_DIM_BEHIND_DIALOGS=0</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">보이지 않는 문자</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">U+</code> 코드로 표시하고 복사 시 포함</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS=0</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div style="background: #0f172a; border-radius: 10px; margin: 6px 0 24px 0; overflow-x: auto;">
+  <div style="padding: 10px 16px; border-bottom: 1px solid #1e293b; font-size: 0.74em; font-weight: 800; letter-spacing: 1.6px; color: #94a3b8;">전체화면 환경변수 3종</div>
+  <pre style="margin: 0; padding: 16px 18px; color: #e2e8f0; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 0.88em; line-height: 1.8; white-space: pre; overflow-x: auto;"><code><span style="color: #64748b;"># 전체화면 이미지 썸네일 끄기 (Ghostty·kitty)</span>
+CLAUDE_CODE_IMAGE_THUMBNAILS=0 claude
+
+<span style="color: #64748b;"># 대화창 뒤 전사 화면 흐림 끄기</span>
+CLAUDE_CODE_DIM_BEHIND_DIALOGS=0 claude
+
+<span style="color: #64748b;"># 보이지 않는 문자 U+ 표시 끄기</span>
+CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS=0 claude</code></pre>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">스크롤 가속도 2.1.352에서 Terminal.app·Ghostty·Rex 기본값이 꺼짐으로 바뀌었어요.<br>
+  다시 켜려면 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">wheelScrollAccelerationEnabled</code>를 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">true</code>로 둬요.<br>
+  2.1.353은 차단된 사이트·명령을 거절하고 다음 프롬프트로 넘어가는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">ctrl+x d</code>도 넣었어요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">claude -p --output-format json</code>에는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">earlier_results</code>가 생겼어요.<br>
+  백그라운드 작업이 다음 턴을 시작할 때 앞선 턴의 답을 함께 돌려줘요.<br>
+  macOS '동작 줄이기'가 켜져 있으면 대부분의 애니메이션이 멈춰요.</p>
+<div style="background: #ebf8ff; border-left: 4px solid #3182ce; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #2b6cb0;">한국어 입력 관련 수정도 있어요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;">2.1.352는 한글·일본어·중국어 글자가 들어간 명령 이름을 칠 때 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/</code> 메뉴가 닫히던 문제를 고쳤어요.<br>
+  2.1.353은 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">http://localhost:3000</code> 뒤에 한글이 오면 링크가 깨지던 문제를 고쳤어요.<br>
+  vim 모드가 라틴 단어와 붙은 한글을 한 단어로 보던 문제도 함께 고쳐졌어요.</p>
+</div>
+
+<div style="margin: 46px 0 18px 0;">
+  <h2 style="margin: 0; font-size: 1.36em; font-weight: 800; color: #2b6cb0; line-height: 1.5; letter-spacing: -0.4px; border-bottom: 2px solid #ebf8ff; padding-bottom: 10px;"><span style="display: inline-block; margin-right: 10px; padding: 4px 10px; border-radius: 8px; background: #2b6cb0; color: #ffffff; font-size: 0.6em; font-weight: 800; letter-spacing: 1px; vertical-align: 0.24em;">07</span>/rewind·auto mode·Opus 4.1 퇴역 경고, 2.1.353 수정점은 무엇인가요</h2>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">2.1.353은 수정점이 많은 판이에요.<br>
+  특히 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/rewind</code>, auto mode, 샌드박스, MCP 연결 쪽 회귀 수정이 눈에 띄어요.<br>
+  그중 자주 걸리는 것만 표로 골랐어요.</p>
+<div style="overflow-x: auto; margin: 8px 0 28px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.7;">
+  <thead>
+    <tr>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 19%;">항목</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 47%;">증상·변경</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 34%;">2.1.353 이후</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/rewind</code> 파일 보호</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">체크포인트 없는 대화로 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/resume</code>한 뒤 이전 대화만 수정한 파일을 덮거나 지움</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">그런 파일은 건드리지 않아요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/rewind</code> 복원</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">압축된 세션을 재시작 없이 재개하면 macOS·Windows에서 잘못된 텍스트 복원</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">바로잡았어요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">find -prune -delete</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">Bash 도구에서 prune한 폴더의 파일까지 삭제</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">이제 거부해요 (macOS·Linux)</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">하위 에이전트</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">세션을 시작한 폴더 이름이 바뀌거나 지워지면 빈 폴더에서 시작 (2.1.348 회귀)</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">수정</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">claude purge</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">비슷한 이름의 다른 프로젝트 기억·세션 삭제</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">남겨 두고 목록만 보여 줘요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">관리 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">sandbox: false</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">macOS에서 샌드박스가 켜지며 모든 사이트 차단 (2.1.352 회귀)</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">수정</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">auto mode on Opus 5</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">안전 검사가 실패해 일부 작업을 막던 문제</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">수정</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">HTTP MCP</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">Invalid session ID 응답 뒤 재연결이 안 되거나 호출이 두 번 실행</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">수정</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">auto mode에도 바뀐 점이 있어요.<br>
+  2.1.353은 설정의 차단 규칙을 Claude에게 보여 줘요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">permissions.deny</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">autoMode.soft_deny</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">autoMode.hard_deny</code>예요.<br>
+  이 차단 규칙을 모든 제공자에서 보여 줘요.<br>
+  그래서 Claude가 막힐 규칙을 미리 피하는 쪽으로 움직여요.<br>
+  2.1.352는 auto mode가 안전 검사에서 걸린 재귀 삭제를 ask 규칙보다 먼저 막게 했어요.<br>
+  막힌 명령을 허용하면 ask 규칙 질문이 그다음에 떠요.<br>
+  설정이 기본 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">WebSearch</code>를 막아 두면 MCP 검색·가져오기 도구를 안 쓰던 문제도 고쳤어요.</p>
+<div style="background: #fffaf0; border-left: 4px solid #dd6b20; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #c05621;">Opus 4.1은 쓸 수 있는 곳을 확인해요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;">2.1.353은 Opus 4.1 퇴역 경고를 넣었어요.<br>
+  체인지로그에 따르면 Bedrock에서는 2027년 1월 8일 퇴역해요.<br>
+  Vertex에서는 2026년 9월 14일에 이미 퇴역했어요.<br>
+  Claude API 같은 Anthropic 운영 플랫폼에서는 2026년 8월 5일 퇴역했어요.<br>
+  경고가 뜨면 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/model</code>로 다른 모델로 바꾸면 돼요.</p>
+</div>
+
+<div style="margin: 46px 0 18px 0;">
+  <h2 style="margin: 0; font-size: 1.36em; font-weight: 800; color: #2b6cb0; line-height: 1.5; letter-spacing: -0.4px; border-bottom: 2px solid #ebf8ff; padding-bottom: 10px;"><span style="display: inline-block; margin-right: 10px; padding: 4px 10px; border-radius: 8px; background: #2b6cb0; color: #ffffff; font-size: 0.6em; font-weight: 800; letter-spacing: 1px; vertical-align: 0.24em;">08</span>업그레이드 전에 확인할 것과 claude doctor Q&amp;A</h2>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">2.1.353에는 그냥 넘기면 걸리는 변경이 몇 가지 있어요.<br>
+  먼저 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">claude --version</code>으로 지금 판을 확인해요.<br>
+  latest 채널이면 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">claude update</code>로 2.1.353까지 받아요.<br>
+  stable 채널은 12월 20일 9시 기준 2.1.352까지 와 있어요.<br>
+  채널은 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/config</code>의 Auto-update channel이나 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">autoUpdatesChannel</code>로 바꿔요.</p>
+<div style="overflow-x: auto; margin: 8px 0 28px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.7;">
+  <thead>
+    <tr>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 15%;">항목</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 49%;">바뀐 점</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 36%;">대응</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">x-api-key</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">ANTHROPIC_AUTH_TOKEN</code>과 커스텀 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">ANTHROPIC_BASE_URL</code>을 같이 쓰면 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">x-api-key</code>를 자동으로 안 붙여요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">프록시가 401이면 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">ANTHROPIC_API_KEY</code>·<code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">apiKeyHelper</code>·커스텀 헤더 중 하나를 설정</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">요청 경로</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">커스텀 인증서·TLS 구독 세션은 일부 요청이 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/v1/messages/</code> 아래 경로로 가요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">프록시 규칙을 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/v1/messages</code> 접두사로 맞춤 (2027-01-05 이후 전체 유료 구독)</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">mcp_tool</code> 훅</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">MCP 서버 연결·세션이 끊기면 막던 동작을 차단하는 경우가 생겨요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">계속 진행하려면 훅에 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">&quot;onFailure&quot;: &quot;continue&quot;</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">사용자 설정</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">disableAllHooks</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">disableSkillShellExecution</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">skipWebFetchPreflight: false</code>가 프로젝트 설정보다 우선</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">settings.local.json</code>보다는 약해요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">네이티브 설치</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">2027-01-06부터 채널이 2.1.353 이전 판으로 되돌아가도 자동 다운그레이드 안 해요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">claude install &lt;version&gt;</code>으로 직접 설치</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">CLAUDE_CONFIG_DIR</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">~</code>로 시작하면 펼쳐지지 않아 프로젝트마다 설정 폴더가 따로 생겨요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">절대 경로로 적고 시작 시 경고 확인</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">claude doctor</code>도 2.1.353에서 더 똑똑해졌어요.<br>
+  Claude in Chrome 섹션이 생겨 조직 정책으로 꺼졌을 때 정책 키까지 알려 줘요.<br>
+  macOS·Linux에서는 Windows 스타일 샌드박스 경로를 경고해요.<br>
+  관리 설정의 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">sandbox.enabled: false</code>가 내 샌드박스 설정을 덮을 때도 경고해요.<br>
+  macOS 파일 감시 서비스 메모리가 크거나 셸 시작이 느릴 때도 경고해요.</p>
+<div style="background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 10px; padding: 20px 24px; margin: 28px 0;">
+  <p style="font-size: 1.06em; font-weight: 800; color: #1e3a8a; margin: 0 0 10px 0;">업그레이드 전에 다섯 가지만 봐요</p>
+  <ul style="margin: 0; padding-left: 4px; list-style: none; font-size: 1em; line-height: 1.9; color: #2d3748;">
+    <li style="margin: 0 0 6px 0;">✔ <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">claude --version</code>과 채널(latest·stable)을 확인했나요</li>
+    <li style="margin: 0 0 6px 0;">✔ 게이트웨이·프록시에서 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">ANTHROPIC_AUTH_TOKEN</code>과 커스텀 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">ANTHROPIC_BASE_URL</code>을 같이 쓰나요</li>
+    <li style="margin: 0 0 6px 0;">✔ Team·Enterprise라면 2027-01-21 MCP 스킬 기본 켜짐과 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">disableDirectMcpSkills</code>를 정했나요</li>
+    <li style="margin: 0 0 6px 0;">✔ <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">mcp_tool</code> 훅에 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">onFailure</code>를 정했나요</li>
+    <li style="margin: 0;">✔ <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">claude doctor</code>에서 경고와 잘못된 설정 목록을 봤나요</li>
+  </ul>
+</div>
+
+<p style="text-align:center; margin:0 0 8px;">[##_Image|kage@dEFN0l/dJMcahUrpSz/AAAAAAAAAAAAAAAAAAAAADng7RMI0os3lwkIjteFXz9jT51RS984wn4fn4fGrj9i/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=Uh6GVT6jDzf6dIdC%2BrAeTTygzDw%3D|CDM|1.3|{"originWidth":1600,"originHeight":900,"style":"alignCenter","filename":"20261220-it-ai-cc353-checklist.png"}_##]</p>
+<p style="text-align:center; font-size:0.9em; color:#64748b; margin:8px 0 28px;">업그레이드·설정 체크리스트 카드</p>
+
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">자주 나오는 질문만 표로 정리했어요.<br>
+  기준은 2026년 12월 20일 오전 공식 체인지로그와 문서예요.</p>
+<div style="overflow-x: auto; margin: 8px 0 28px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.7;">
+  <thead>
+    <tr>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 40%;">질문</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 60%;">답</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">MCP 스킬은 유료 플랜만 되나요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">Pro·Max·Ultra는 바로, API 키도 켜져 있어요. Team·Enterprise는 조직 설정에 따르고 2027-01-21 기본 켜짐이에요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">MCP 스킬을 어떻게 부르나요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/docs:pdf</code>처럼 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">&lt;server&gt;:&lt;skill&gt;</code> 이름으로 불러요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--stack</code>은 왜 도움말에 없나요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">2.1.352 체인지로그에만 있고 문서 반영이 늦어요. Graphite·git-town 스택은 2.1.347부터 부모 브랜치와 비교해요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">파라미터 권한 규칙이 무시돼요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">2.1.352 이상인지, 파라미터가 바로 아래 필드인지, 값이 정확히 같은지 봐요. <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">claude doctor</code>의 잘못된 설정 목록도 확인해요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">stable은 언제 2.1.353이 되나요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">12월 20일 9시 기준 stable은 2.1.352예요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">2.1.352에서 macOS 샌드박스가 전부 막히나요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">그 회귀는 2.1.353에서 고쳐졌어요. 2.1.353을 쓰면 돼요</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div style="margin: 46px 0 18px 0;">
+  <h2 style="margin: 0; font-size: 1.36em; font-weight: 800; color: #2b6cb0; line-height: 1.5; letter-spacing: -0.4px; border-bottom: 2px solid #ebf8ff; padding-bottom: 10px;">공식 문서 바로가기</h2>
+</div>
+<ul style="margin: 6px 0 24px 0; padding: 0; list-style: none; font-size: 1.02em; line-height: 1.9; color: #2d3748;">
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Claude Code v2.1.353 릴리스(GitHub)</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.352" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Claude Code v2.1.352 릴리스(GitHub)</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Claude Code CHANGELOG.md(GitHub)</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Claude Code changelog 문서</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">MCP 문서 — MCP 서버 스킬 사용</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/mcp#subscribe-to-events-from-an-mcp-server" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">MCP 문서 — MCP 서버 이벤트 구독</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/skills#skills-from-mcp-servers" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">스킬 문서 — MCP 서버의 스킬</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/permissions#match-by-input-parameter" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">권한 문서 — 입력 파라미터로 매칭</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/code-review-local" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">/code-review 로컬 리뷰 문서</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/interactive-mode#review-changes-with-%2Fdiff" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">인터랙티브 모드 — /diff로 변경 리뷰</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/sandboxing" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Bash 샌드박싱 개요</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/sandbox-reference" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Bash 샌드박싱 레퍼런스</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/settings-reference#sandbox-network" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">설정 레퍼런스 — sandbox.network</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/settings-reference#automode" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">설정 레퍼런스 — autoMode</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/env-vars" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">환경변수 레퍼런스 — CLAUDE_CODE_IMAGE_THUMBNAILS·CLAUDE_CONFIG_DIR</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/fullscreen" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">전체화면 렌더링 문서</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">명령어 레퍼런스 — /code-review·/diff</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">CLI 레퍼런스 — self-hosted-agent-proxy</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">모델 설정 — 폐기·대체 경고와 /model</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">모델 퇴역 일정(Claude Platform)</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/debug-your-config" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">설정 디버깅 — /doctor·claude doctor</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">설치와 릴리스 채널 — autoUpdatesChannel</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">헤드리스 모드 — claude -p JSON 출력</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/monitoring-usage" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">모니터링 — OpenTelemetry 이벤트</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">권한 모드 — auto mode</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://registry.npmjs.org/@anthropic-ai/claude-code" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">npm registry — @anthropic-ai/claude-code 배포 시각·dist-tags</a></li>
+</ul>
+
+<div style="margin: 46px 0 0 0; padding: 22px 24px 14px 24px; border-radius: 10px; background: #f1f5f9; border: 1px solid #e2e8f0;">
+  <p style="margin: 0 0 14px 0; font-size: 0.72em; font-weight: 800; letter-spacing: 2.6px; color: #718096;">TAGS</p>
+  <p style="margin: 0; word-break: break-all;">
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#Claude Code 2.1.353</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#Claude Code 업데이트</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#Claude Code</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#클로드 코드</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#Claude Code 2.1.352</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#MCP 서버 스킬</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#MCP 스킬 GA</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#Skills over MCP</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#Skill(mcp__docs__*)</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#MCP 파라미터 권한</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#mcp__github__create_pull_request</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#code-review --stack</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#스택 브랜치 리뷰</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#Claude Code code-review</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#멀티 레포 diff</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#/diff 탭</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#sandbox.network.allowLocalPorts</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#allowLocalBinding</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#CLAUDE_CODE_IMAGE_THUMBNAILS</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#Ghostty 전체화면</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#kitty 썸네일</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#Opus 4.1 퇴역</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#Claude Code /rewind</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#auto mode</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#claude doctor</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#x-api-key</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#ANTHROPIC_AUTH_TOKEN</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#disableDirectMcpSkills</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#Claude Code 변경점</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#Claude Code 체크리스트</span>
+  </p>
+</div>
+<p style="margin: 18px 0 0 0; text-align: center; font-size: 0.8em; line-height: 1.7; color: #718096;">사실 확인 기준일 2026-12-20 · 공식 체인지로그 기준이며 기능과 설정은 바뀔 수 있어요.</p>
+</div>

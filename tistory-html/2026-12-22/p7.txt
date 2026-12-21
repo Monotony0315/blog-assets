@@ -1,0 +1,164 @@
+<!-- 티스토리/구글 블로거 본문 HTML · 2026-12-22 개장 전 증시 체크 -->
+<div style="max-width:760px; margin:0 auto; font-family:'NanumGothic','나눔고딕',sans-serif; color:#222222;">
+<p style="margin:0 0 6px; font-size:13px; letter-spacing:1px; color:#1c6dd0; font-weight:bold;">2026년 12월 22일 화요일 · 개장 전 증시 체크(아마존 원전 계약 · 하원 수출통제 · 뉴욕 4일 상승)</p>
+<p style="margin:0 0 10px; font-size:26px; line-height:1.5; font-weight:bold; color:#0f2440;">뉴욕증시 4일 연속 상승｜아마존 원전 1.9GW·SMR 급등 vs 하원 반도체 수출통제 331-0, 오늘 코스피 갈림길</p>
+<p style="margin:0 0 18px; font-size:13px; color:#8a8a8a;">확인 기준 2026년 12월 22일 개장 전 기준 · 공개 보도·공시 정리</p>
+<p style="margin:0 0 6px; text-align:center;">[##_Image|kage@MHJi1/dJMcajkHkbZ/AAAAAAAAAAAAAAAAAAAAAG-ES-w96KbSqb9PdiGnYVzr1oip7of3qds0pWYYI_XJ/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=0L0ZV3N1TMWP%2B%2BO%2B88Jh7N63xYI%3D|CDM|1.3|{"originWidth":1600,"originHeight":900,"style":"alignCenter","filename":"20261222-0630-summary.png"}_##]</p>
+<p style="margin:0 0 22px; text-align:center; font-size:13px; color:#8a8a8a;">3초 핵심 요약 & 오늘 체크포인트(직접 제작 카드)</p>
+<p style="margin:0 0 16px; font-size:16px; line-height:2.1; color:#222222; word-break:keep-all;">12월 21일(현지시간) 뉴욕증시는 3대 지수가 4거래일 연속 올랐어요.</p>
+<p style="margin:0 0 16px; font-size:16px; line-height:2.1; color:#222222; word-break:keep-all;">아마존–비스트라–엑스에너지의 1.9GW 원전 PPA·960MW SMR 계약에 원전주가 뛰었고, 미 하원은 반도체 수출통제현대화법을 331-0으로 통과시켰어요.</p>
+<p style="margin:0 0 16px; font-size:16px; line-height:2.1; color:#222222; word-break:keep-all;">오늘 코스피 개장 전 갈림길을 정리했어요.</p>
+<div style="margin:22px 0; padding:18px 20px; background:#f7fafc; border:1px solid #dbe4ef; border-radius:8px;">
+<p style="margin:0 0 10px; font-size:16px; font-weight:bold; color:#0f2440;">3초 핵심 요약</p>
+<p style="margin:0 0 8px; font-size:15px; line-height:1.9; color:#1f2937;">✅ 뉴욕증시 3대 지수 4거래일 연속 상승…다우 49,799.83(+0.45%)·S&amp;P500 7,349.16(+0.66%)·나스닥 25,017.28(+0.52%)</p>
+<p style="margin:0 0 8px; font-size:15px; line-height:1.9; color:#1f2937;">★ 아마존, 비버밸리 1,872MW 20년 PPA + Xe-100 12기(960MW) SMR 공동개발…VST +6.46%·XE +9.25%</p>
+<p style="margin:0 0 8px; font-size:15px; line-height:1.9; color:#1f2937;">▶ 미 하원, 수출통제현대화법(S.6088) 331-0 가결…트럼프 서명만 남아, 백악관 입장은 미정</p>
+<p style="margin:0 0 8px; font-size:15px; line-height:1.9; color:#1f2937;">▶ 반도체 장비주 약세(KLAC -3.78%·AMAT -3.20%·LRCX -3.07%·ASML -1.80%) vs 알파벳 +2.7%·브로드컴 +2.4%</p>
+<p style="margin:0 0 8px; font-size:15px; line-height:1.9; color:#1f2937;">● 갈림길: 원전·전력 모멘텀 vs 장비·HBM 본딩 통제와 중국 공장 연간 승인 불확실성</p>
+</div>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">화요일 아침이에요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">간밤 뉴욕증시는 4거래일 연속 올랐고, 하원은 반도체 수출통제현대화법을 331-0으로 통과시켰어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">확인 기준은 <span style="background-color:#fff8b2; font-weight:bold;">2026년 12월 22일 개장 전</span>, 미국장은 12월 21일 종가예요.</p>
+<h2 style="margin:34px 0 14px; font-size:22px; line-height:1.6; color:#0f2440;">01. 뉴욕증시는 왜 4거래일 연속 올랐나요?</h2>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">12월 21일(현지시간) 다우는 0.45% 오른 <span style="background-color:#fff8b2; font-weight:bold;">49,799.83</span>, S&amp;P500은 0.66% 오른 7,349.16이에요(연합뉴스).</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">나스닥은 0.52% 오른 25,017.28에 마쳤어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">이날 상승을 이끈 건 반도체가 아니라 알파벳 2.7%, 메타 1.4%, 마이크로소프트 1.5%였어요(로이터).</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">브로드컴은 2.4% 올랐고 엔비디아는 0.2% 오른 141.47달러에 마감했어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">필라델피아 반도체지수는 0.7% 내렸어요(로이터).</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">미 10년물 국채금리는 장중 5.02%까지 올라 5%를 돌파했고, VIX는 17.00으로 내렸어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">브렌트유 2월물은 배럴당 90.61달러, WTI 1월물은 81.94달러로 마감했어요(로이터·뉴스핌).</p>
+<blockquote style="margin:20px 0; padding:14px 18px; border-left:4px solid #1c6dd0; background:#f7fafc; font-size:16px; line-height:1.95; font-weight:bold; color:#1f2937;">이번 상승의 중심은 AI 칩이 아니라, AI 소프트웨어와 전력이었어요.</blockquote>
+<h2 style="margin:34px 0 14px; font-size:22px; line-height:1.6; color:#0f2440;">02. 아마존 원전 1.9GW·SMR 960MW 계약, 왜 비스트라와 엑스에너지가 함께 뛰었나요?</h2>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">12월 21일(현지시간) 아마존은 비버밸리 원전의 기존 설비 1,872MW를 20년간 사는 PPA를 맺었어요(비스트라 8-K).</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">계약은 2027년 1월 시작해 2029년 1월까지 전량으로 늘어나요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">같은 날 비스트라와 엑스에너지는 비버밸리 부지에 <span style="background-color:#bdfbfa; font-weight:bold;">Xe-100 12기(960MW)</span>를 짓는 공동개발계약을 체결했어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">아마존은 개발비를 대고, 타당성이 확인되면 새 원자로 전력을 장기 구매하는 계약을 맺어요(X-energy).</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">아마존과 엑스에너지의 2039년까지 5GW 목표 중 세 번째 프로젝트예요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">이날 비스트라는 <span style="background-color:#ffcdc0; font-weight:bold;">6.46% 오른 148.90달러</span>, 엑스에너지는 <span style="background-color:#ffcdc0; font-weight:bold;">9.25% 오른 10.39달러</span>에 마감했어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">엑스에너지는 장중 한때 19%까지 올랐어요(닛케이).</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">콘스텔레이션에너지는 2.58% 올랐지만 옥로는 0.05%, 뉴스케일은 2.90% 내렸어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">두산에너빌리티는 Xe-100 16기분 원자로용기·증기발생기 제작 예약 계약을 맺었어요(한국경제TV).</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">유진투자증권은 Xe-100 48기 전량 개발 시 국내 공급망 잠재 계약액을 <span style="background-color:#c2f4db; font-weight:bold;">2조 6,000억 원</span>으로 추정했어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">다만 SMR은 타당성 조사와 최종 투자 결정, NRC 허가가 남아 있어요.</p>
+<h2 style="margin:34px 0 14px; font-size:22px; line-height:1.6; color:#0f2440;">03. 미 하원이 331-0으로 통과한 수출통제현대화법, 무엇이 담겼나요?</h2>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">미 하원은 12월 21일(현지시간) 수출통제현대화법(S.6088)을 <span style="background-color:#fff8b2; font-weight:bold;">331-0</span>으로 가결했어요(액시오스·하원 기록).</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">상원이 전날 <span style="background-color:#fdd5f5; font-weight:bold;">만장일치</span>로 통과시킨 안을 그대로 올려 보냈고, 이제 트럼프 대통령 서명만 남았어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">법안에는 다섯 개 법안이 묶였어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">AI 감시법은 블랙웰급 제한 등급 칩의 대중 수출 허가를 막고, 커버드 등급은 의회에 15일 전에 통지하게 해요(ABC뉴스).</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">칩 보안법은 수출된 칩의 위치 확인과 불법 유통 방지 조치를 의무화해요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">블레이드법은 AI 모델 증류 공격을 제재하고, 처벌 강화법은 벌금 상한을 30만 달러에서 120만 달러로 올려요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">매치법은 DUV 액침 노광장비와 HBM용 TC 본딩·하이브리드 본딩 장비까지 중국 수출과 유지·보수를 통제 대상에 올렸어요(뉴스1).</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">법 시행 후 150일 안에 동맹국 동참 여부를 판단해, 미참여국 장비엔 직접 규제를 적용할 수 있어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">세마포어는 백악관이 서명 여부를 아직 밝히지 않았다고 전했어요.</p>
+<h2 style="margin:34px 0 14px; font-size:22px; line-height:1.6; color:#0f2440;">04. 반도체 장비주가 빠진 이유, 삼성전자·SK하이닉스 중국 공장은 괜찮을까요?</h2>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">12월 21일 KLA는 3.78% 내린 147.04달러, 어플라이드머티리얼즈는 3.20% 내린 317.75달러에 마감했어요(파이낸셜마켓츠).</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">램리서치는 3.07% 내린 191.13달러, ASML 미국 상장 주식은 1.80% 내린 1,408.56달러였어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">중국 매출 비중이 램리서치 35%, KLA 34.5%, 어플라이드머티리얼즈 25%라서 규제가 곧 실적 변수로 읽혔어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">삼성전자와 SK하이닉스의 기존 중국 공장은 매치법 예외에 걸릴 수 있어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">법 시행 전부터 우려국 밖 기업이 소유·운영하던 공장은 국가별 장비 통제에서 빠지거든요(동아일보·뉴스1).</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">두 회사는 별도로 미국의 연 단위 장비 반입 허가를 받아요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">올해분 승인은 이달 말 끝나는데 내년 허가는 아직 나오지 않았어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">트렌드포스 기준 삼성 낸드의 30~35%는 시안, SK 낸드의 35~40%는 다롄에서 나와요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">반대로 CXMT와 YMTC의 장비 확보가 막히면 한국 메모리가 점유율을 되찾을 시간을 벌 수 있어요.</p>
+<p style="margin:0 0 6px; text-align:center;">[##_Image|kage@cUrLAc/dJMcajkHkc4/AAAAAAAAAAAAAAAAAAAAAC4_wtb_L__mmOf7qWuwmlfCzOSlohcFxDGJiIaCaElK/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=OIhpfUriD%2FXr3iVFCNicDfCNbM4%3D|CDM|1.3|{"originWidth":1600,"originHeight":900,"style":"alignCenter","filename":"20261222-0630-chain.png"}_##]</p>
+<p style="margin:0 0 22px; text-align:center; font-size:13px; color:#8a8a8a;">뉴욕증시 마감·원전 vs 반도체 밸류체인 비교(직접 제작 카드)</p>
+<h2 style="margin:30px 0 14px; font-size:22px; line-height:1.6; color:#0f2440;">오늘 아침 뉴욕 마감·원전 vs 반도체 밸류체인 체크</h2>
+<div style="margin:0 0 24px; overflow-x:auto;"><table style="border-collapse:collapse; width:100%; font-size:14px;">
+<thead><tr>
+<th style="padding:9px 6px; border:1px solid #dbe4ef; background:#eef4fb; color:#0f2440; font-size:14px;">구분</th>
+<th style="padding:9px 6px; border:1px solid #dbe4ef; background:#eef4fb; color:#0f2440; font-size:14px;">핵심 수치·사실</th>
+<th style="padding:9px 6px; border:1px solid #dbe4ef; background:#eef4fb; color:#0f2440; font-size:14px;">출처·시점</th>
+<th style="padding:9px 6px; border:1px solid #dbe4ef; background:#eef4fb; color:#0f2440; font-size:14px;">오늘 체크포인트</th>
+</tr></thead><tbody>
+<tr>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">뉴욕증시 마감</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">다우 +0.45%·S&amp;P500 +0.66%·나스닥 +0.52% (4일 연속)</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">연합뉴스(12/22 06:11)</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">10년물 5.02%·VIX 17.00·브렌트 $90.61</td>
+</tr>
+<tr>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">아마존 원전 계약</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">비버밸리 1,872MW 20년 PPA + Xe-100 12기(960MW) JDA</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">Vistra 8-K·X-energy(12/21)</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">VST +6.46%·XE +9.25% vs 뉴스케일 -2.90%</td>
+</tr>
+<tr>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">하원 S.6088</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">수출통제현대화법 331-0 가결(Roll no. 382)</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">액시오스·하원 기록(12/21)</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">트럼프 서명만 남아…백악관 입장 미정</td>
+</tr>
+<tr>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">반도체 장비주</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">KLAC -3.78%·AMAT -3.20%·LRCX -3.07%·ASML -1.80%</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">파이낸셜마켓츠·로이터</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">중국 매출 비중 LRCX 35%·KLAC 34.5%·AMAT 25%</td>
+</tr>
+<tr>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">삼성전자·SK하이닉스</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">시안·우시·다롄 기존 공장은 매치법 예외 가능성</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">동아일보·뉴스1(12/22)</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">연간 장비 반입 허가 이달 말 만료·내년 심사 강화</td>
+</tr>
+<tr>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">국내 개장 전</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">코스피 5,290.34·야간선물 800.10(-0.98%)·SOXL -2.28%</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">한국거래소·데일리스탁(12/22)</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">예상 시초 5,235~5,285…하락 출발 주의</td>
+</tr>
+<tr>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">이번 주 일정</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">12/23 22:30 미 11월 PCE(근원 3.3% 전망)·12/25 휴장</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">블룸버그·키움증권</td>
+<td style="padding:8px 6px; border:1px solid #dbe4ef; text-align:center; font-size:14px;">휴장 주간 낮은 거래량·금리 민감도</td>
+</tr>
+</tbody></table></div>
+<h2 style="margin:34px 0 14px; font-size:22px; line-height:1.6; color:#0f2440;">05. 오늘 코스피 개장 전, 어디에서 희비가 갈리나요?</h2>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">12월 21일 코스피는 2.72% 오른 <span style="background-color:#fff8b2; font-weight:bold;">5,290.34</span>, 코스닥은 1.64% 오른 759.19에 마감했어요(한국거래소).</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">기관이 1조 2,962억 원을 순매수한 반면 외국인은 4,136억 원 순매도로 12거래일째 팔았어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">원/달러 환율은 1,332.4원(-5.7원)이었어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">데일리스탁 기준 12월 22일 장전 야간선물은 800.10으로 0.98% 내렸어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">SOXL이 2.28% 빠졌고 삼성전자·SK하이닉스 휴장가도 1.37%, 1.06% 내려 하락 출발이 예상돼요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">예상 시초가 범위는 5,235~5,285예요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">첫째는 원전·전력이에요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">두산에너빌리티는 전날 이미 2.98% 오른 51,900원으로 마감했어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">최근 한 달 원전 대표주 평균 상승률은 18.27%로 반도체의 두 배였어요(이투데이).</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">둘째는 반도체 수급이에요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">장비·소부장은 매치법 여파로 약해질 수 있고, 메모리 대형주는 중국 공장 예외와 외국인 수급에 달렸어요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">외국인이 13거래일째 팔지, 기관 매수가 이어지는지를 먼저 봐야 해요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">셋째는 매크로예요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">10년물 5% 돌파와 브렌트 90달러가 이어지면 성장주와 소비주는 부담을 받고, 에너지·조선은 상대적으로 버텨요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">23일 밤 10시 30분 미 11월 PCE는 근원 3.3%가 블룸버그 전망이고, 25일은 휴장이에요.</p>
+<h2 style="margin:34px 0 14px; font-size:22px; line-height:1.6; color:#0f2440;">06. 오늘 아침 실전 체크리스트는요?</h2>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">첫째, 트럼프 대통령의 서명 여부와 시점이에요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">둘째, 삼성전자·SK하이닉스의 내년 장비 반입 허가가 이달 말까지 나오는지예요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">셋째, 외국인 순매도가 13거래일째로 이어지는지와 원전·조선으로 순환매가 붙는지예요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">원전·기자재는 실제 수주 공시가 나오는 종목과 아닌 종목을 나눠 봐야 해요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">반도체는 장비·소부장의 중국 매출 비중과 메모리 대형주의 중국 공장 적용 여부를 따로 봐요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">휴장 주간이라 거래량이 적어 같은 재료에도 변동성이 크게 나올 수 있어요.</p>
+<blockquote style="margin:20px 0; padding:14px 18px; border-left:4px solid #1c6dd0; background:#f7fafc; font-size:16px; line-height:1.95; font-weight:bold; color:#1f2937;">오늘의 답은 지수보다, 원전 수주 공시와 반도체 장비 반입 허가에 있어요.</blockquote>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">매일 아침 개장 전 시장과 일정을 정리해요.</p>
+<p style="margin:0 0 16px; font-size:17px; line-height:2.0; color:#222222; word-break:keep-all;">이웃 추가와 구독해 두시면 놓치지 않아요.</p>
+<h2 style="margin:34px 0 14px; font-size:22px; line-height:1.6; color:#0f2440;">출처</h2>
+<ul style="margin:0 0 24px; padding-left:20px; font-size:15px; line-height:2.0;">
+<li><a href="https://www.yna.co.kr/view/AKR20261222009300072" target="_blank" rel="noopener" style="color:#1c6dd0;">연합뉴스 · 뉴욕증시, 기술주 강세에 나흘 연속 상승…S&amp;P 0.7%↑ (12/22 06:11)</a></li>
+<li><a href="https://investor.vistracorp.com/news-events/news-releases/detail/348/vistra-amazon-and-x-energy-partner-to-advance-development-of-1-gigawatt-advanced-nuclear-project-in-pjm" target="_blank" rel="noopener" style="color:#1c6dd0;">Vistra Investor Relations · Vistra, Amazon, and X-energy Partner to Advance Development of 1-Gigawatt Advanced Nuclear Project in PJM (12/21)</a></li>
+<li><a href="https://x-energy.com/news/x-energy-amazon-vistra-announce-1-gw-advanced-smr-project-in-pennsylvania/" target="_blank" rel="noopener" style="color:#1c6dd0;">X-energy · X-energy, Amazon, Vistra Announce 1 GW Advanced SMR Project in Pennsylvania (12/21)</a></li>
+<li><a href="https://www.mk.co.kr/news/stock/12239683" target="_blank" rel="noopener" style="color:#1c6dd0;">매일경제 · 비스트라 에너지, 아마존과 20년 PPA·SMR 960MW 개발 착수 (12/21 20:07)</a></li>
+<li><a href="https://www.businesspost.co.kr/BP?command=article_view&num=454941" target="_blank" rel="noopener" style="color:#1c6dd0;">비즈니스포스트 · 아마존과 엑스에너지 SMR 배치 계획 구체화, 협력사 DL이앤씨 두산에너빌리티에 훈풍 (12/21 11:23)</a></li>
+<li><a href="https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=2026122117846" target="_blank" rel="noopener" style="color:#1c6dd0;">한국경제TV · 원전도 대량으로 찍어낸다…"두산에너빌리티 2.6조 잭팟 기회" (12/21 08:34)</a></li>
+<li><a href="https://www.axios.com/2026/12/21/house-passes-chip-export-controls-ai-nvidia" target="_blank" rel="noopener" style="color:#1c6dd0;">Axios · House sends China chip sales crackdown to Trump's desk (12/21 16:35 ET)</a></li>
+<li><a href="https://clerk.house.gov/Home/ViewFloorActions?date=12/21/2026" target="_blank" rel="noopener" style="color:#1c6dd0;">Clerk of the U.S. House · Floor Activity, 12/21/2026 (S.6088 Roll no. 382)</a></li>
+<li><a href="https://www.koreatimes.co.kr/world/20261222/us-house-to-vote-on-sweeping-chips-export-control-legislation" target="_blank" rel="noopener" style="color:#1c6dd0;">Reuters(Korea Times) · US House to vote on sweeping chips export-control legislation (12/22 02:24)</a></li>
+<li><a href="https://www.financialmarkets.com/article/chip-equipment-makers-led-the-sp-500s-decliners-before-the-house-export-control" target="_blank" rel="noopener" style="color:#1c6dd0;">FinancialMarkets · Chip-Equipment Makers Fell 3% to 4% Before the House Export-Control Vote. Nvidia Barely Moved (12/21)</a></li>
+<li><a href="https://www.fnnews.com/news/202612220055028349" target="_blank" rel="noopener" style="color:#1c6dd0;">파이낸셜뉴스(뉴스1) · 韓 HBM 장비도 中수출 막히나…美하원, 오늘 수출통제법 표결 (12/22 00:55)</a></li>
+<li><a href="https://www.donga.com/news/Economy/article/all/20261222/135242729/2" target="_blank" rel="noopener" style="color:#1c6dd0;">동아일보 · 美상원, AI칩 中 수출통제 대폭 강화…삼전닉스 불똥 튈까 우려 (12/22 04:30)</a></li>
+<li><a href="https://www.semafor.com/article/12/21/2026/white-house-undecided-on-chip-legislation" target="_blank" rel="noopener" style="color:#1c6dd0;">Semafor · White House undecided on chip legislation (12/21 16:03 ET)</a></li>
+<li><a href="https://global.newspim.com/news/view/20261222000036" target="_blank" rel="noopener" style="color:#1c6dd0;">뉴스핌 · Oil Rises on Middle East Attacks; Gold Hits 3-Week Low on U.S. Rate-Hike Outlook (12/22 05:55)</a></li>
+<li><a href="https://daily-stock.kr/tomorrow-kospi" target="_blank" rel="noopener" style="color:#1c6dd0;">데일리스탁 · 오늘 코스피, 얼마에 시작할까? 12월 22일 장전 기준 (야간선물·SOXL)</a></li>
+<li><a href="https://www.etoday.co.kr/news/view/2663572" target="_blank" rel="noopener" style="color:#1c6dd0;">이투데이 · 반도체보다 두 배 뛴 조선·원전株…트럼프발 수혜 어디로 (12/21 16:27)</a></li>
+<li><a href="https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612220004" target="_blank" rel="noopener" style="color:#1c6dd0;">한국경제TV · 3거래일 랠리 '바통' 받아…첫 거래일 기술주 주도 훈풍 불었다 (12/22 06:15)</a></li>
+</ul>
+<p style="margin:24px 0 10px; font-size:13px; line-height:1.9; color:#8a8a8a;">이 글은 공개 자료를 바탕으로 정리한 개인적인 투자 정보 및 산업 분석이에요. 특정 종목의 매수·매도를 권유하거나 투자 수익을 보장하지 않아요. 정보에는 오류나 변경 가능성이 있고, 최종 투자 판단과 책임은 투자자 본인에게 있어요.</p>
+<p style="margin:0 0 10px; font-size:15px; line-height:2.0; color:#1c6dd0;">#뉴욕증시 #다우 #나스닥 #S&P500 #코스피 #개장전증시 #아마존 #비스트라 #엑스에너지 #SMR #원전주 #두산에너빌리티 #수출통제현대화법 #반도체수출통제 #매치법 #칩보안법 #AI오버워치법 #삼성전자 #SK하이닉스 #반도체장비 #ASML #KLA #어플라이드머티리얼즈 #램리서치 #엔비디아 #알파벳 #트럼프 #미국PCE #원달러환율 #브렌트유</p>
+</div>

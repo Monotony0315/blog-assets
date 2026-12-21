@@ -1,0 +1,752 @@
+<!-- SEO 제목(플랫폼 제목칸에 그대로): Codex CLI 0.179.0 업데이트 | GPT-6.3 Astra 기본 전환·12/23 자동 이관 -->
+<!-- SEO 메타설명: 2026년 12월 4일~17일 나온 OpenAI Codex CLI 0.174.0~0.179.0을 GitHub 릴리스 노트와 공식 문서로 정리했어요. GPT-6.3 Astra 기본 전환과 12월 23일 GPT-5.6 Sol·Terra 자동 이관, codex --cloud·codex exec --cloud 스크립팅, /status 월 지출 70%·85% 경고, OpenTelemetry 게이트웨이 내보내기, 샌드박스 밖 재시도 별도 승인과 심볼릭 링크 제한까지 담았어요. -->
+<!-- SEO 키워드(태그칸 10개까지): Codex CLI 0.179.0, Codex CLI 업데이트, GPT-6.3 Astra, GPT-5.6 Sol 은퇴, codex exec --cloud, /status 월별 지출, codex exec --json, 샌드박스 승인, OpenTelemetry gateway, Codex CLI 변경점 -->
+<!-- 직접 제작한 PNG 3장은 URL·인라인 데이터로 넣지 않았어요. 본문 자리표시 박스 자리에 티스토리 편집기에서 해당 PNG 를 올리고 박스만 지우면 돼요. (원본: output/2026-12-21/images/ · 공개 이미지 경로: 2026-12-21/images/) -->
+<div class="it-info-article" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; line-height: 1.85; color: #2d3748; max-width: 820px; margin: 0 auto; padding: 8px 4px 36px 4px; word-break: keep-all;">
+
+<div style="margin: 2px 0 0 0;">
+  <p style="margin: 0 0 14px 0;">
+    <span style="display: inline-block; padding: 6px 13px; border-radius: 999px; background: #ebf8ff; color: #2b6cb0; font-size: 0.76em; font-weight: 800; letter-spacing: 0.6px;">IT·AI</span>
+    <span style="display: inline-block; margin-left: 8px; font-size: 0.8em; color: #718096; letter-spacing: 0.4px;">2026. 12. 21.</span>
+  </p>
+  <h2 style="margin: 0 0 14px 0; font-size: 1.66em; font-weight: 800; line-height: 1.42; color: #1a202c; letter-spacing: -0.7px;">Codex CLI 0.179.0 업데이트 | GPT-6.3 Astra 기본 전환·12/23 자동 이관</h2>
+  <p style="margin: 0; font-size: 0.86em; color: #718096;">☕ 읽는 시간 약 8분 · 2026-12-21 릴리스 노트·공식 문서 기준 확인</p>
+</div>
+<div style="height: 1px; background: linear-gradient(90deg, #cbd5e1, rgba(203,213,225,0)); margin: 24px 0 30px 0;"></div>
+
+<div style="background-color: #f8fafc; border-left: 4px solid #3182ce; border-radius: 6px; padding: 18px 22px; margin: 0 0 26px 0;">
+  <p style="margin: 0; font-size: 1.07em; line-height: 2.0; color: #2d3748; letter-spacing: -0.2px;">2026년 12월 17일 22시 51분 UTC, Codex CLI 0.179.0이 GitHub 릴리스에 올라왔어요.<br>
+  npm 배포는 23시 7분 UTC, 한국 시간으로는 12월 18일 오전 8시 7분이에요.<br>
+  이번 달 0.174.0부터 0.179.0까지 여섯 판의 정식 릴리스가 나왔어요.<br>
+  큰 줄기는 GPT-6.3 Astra 기본 모델 전환과 클라우드 스크립팅이에요.<br>
+  12월 23일에는 GPT-5.6 Sol·Terra 스레드가 새 모델로 자동 전환돼요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/status</code> 월 지출 경고와 OTel 게이트웨이 내보내기, 샌드박스 승인 강화도 붙었어요.<br>
+  저는 12월 21일 오전 GitHub 릴리스 노트와 공식 문서를 직접 대조했어요.<br>
+  CLI 소스의 플래그와 경고 기준 문구도 함께 확인했어요.<br>
+  새 기능을 제 세션에서 직접 눌러 본 화면은 아니에요.<br>
+  그래서 이 글은 릴리스 노트·공식 문서·공개 소스에 적힌 범위까지만 다뤄요.</p>
+</div>
+
+<div style="background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 10px; padding: 20px 24px; margin: 26px 0;">
+  <p style="font-size: 1.12em; font-weight: 800; color: #1e3a8a; margin: 0 0 12px 0;">⚡ 바쁜 분들을 위한 3초 핵심 요약</p>
+  <ul style="margin: 0; padding-left: 20px; font-size: 1.01em; line-height: 1.85; color: #2d3748;">
+    <li style="margin: 0 0 10px 0; line-height: 1.85;"><strong style="color: #1e3a8a; font-weight: 800;">Astra 기본 전환</strong> <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">gpt-6.3-astra</code>가 번들 카탈로그 기본 모델이 됐어요.</li>
+    <li style="margin: 0 0 10px 0; line-height: 1.85;"><strong style="color: #1e3a8a; font-weight: 800;">12/23 자동 이관</strong> GPT-5.6 Sol은 GPT-6.2 Sol, Terra는 GPT-6.1 Terra로 옮겨져요.</li>
+    <li style="margin: 0 0 10px 0; line-height: 1.85;"><strong style="color: #1e3a8a; font-weight: 800;">클라우드 스크립팅</strong> <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex exec --cloud</code>로 JSON 출력까지 스크립트에서 돌려요.</li>
+    <li style="margin: 0 0 10px 0; line-height: 1.85;"><strong style="color: #1e3a8a; font-weight: 800;">지출 경고</strong> <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/status</code> 월 지출이 70%·85%에 닿으면 TUI가 먼저 알려 줘요.</li>
+    <li style="margin: 0 0 10px 0; line-height: 1.85;"><strong style="color: #1e3a8a; font-weight: 800;">JSON 리포트</strong> <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex exec --json</code>이 툴콜·훅·서브에이전트까지 찍어요.</li>
+    <li style="margin: 0; line-height: 1.85;"><strong style="color: #1e3a8a; font-weight: 800;">샌드박스 승인</strong> 샌드박스 밖 재시도는 새로 승인받고, 심볼릭 링크 제한도 유지돼요.</li>
+  </ul>
+</div>
+
+<p style="text-align:center; margin:0 0 8px;">[##_Image|kage@SePPg/dJMb99Wv6JA/AAAAAAAAAAAAAAAAAAAAAEpxAUKPrOaqR9jEXuzQBv-BsRxY4sY4AcMruSSzwS2s/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=d7xhXEHO805k1Iq6WiWyjTSO3yU%3D|CDM|1.3|{"originWidth":1600,"originHeight":900,"style":"alignCenter","filename":"20261221-it-ai-codex-cover.png"}_##]</p>
+<p style="text-align:center; font-size:0.9em; color:#64748b; margin:8px 0 28px;">Codex CLI 12월 업데이트 요약, 표지 카드</p>
+
+<div style="margin: 46px 0 18px 0;">
+  <h2 style="margin: 0; font-size: 1.36em; font-weight: 800; color: #2b6cb0; line-height: 1.5; letter-spacing: -0.4px; border-bottom: 2px solid #ebf8ff; padding-bottom: 10px;"><span style="display: inline-block; margin-right: 10px; padding: 4px 10px; border-radius: 8px; background: #2b6cb0; color: #ffffff; font-size: 0.6em; font-weight: 800; letter-spacing: 1px; vertical-align: 0.24em;">01</span>12월 Codex CLI 업데이트, 0.174.0부터 0.179.0까지 무엇이 바뀌었나</h2>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">Codex CLI 0.179.0은 2026년 12월 17일 22시 51분 UTC에 올라왔어요.<br>
+  GitHub 릴리스에 공개된 시각이에요.<br>
+  npm 배포는 23시 7분 UTC, 한국 시간으로는 12월 18일 오전 8시 7분이에요.<br>
+  이번 달에는 0.174.0부터 0.179.0까지 여섯 판의 정식 릴리스가 나왔어요.<br>
+  그 사이 0.176.1·0.177.1·0.177.4 같은 작은 패치와 알파 빌드가 끼어 있어요.<br>
+  12월 21일 오전 9시 npm latest는 0.179.0이에요.<br>
+  알파 채널은 0.180.0-alpha.12예요.<br>
+  변경점이 적힌 정식 판만 골라 순서대로 보면 흐름이 잡혀요.</p>
+<div style="overflow-x: auto; margin: 8px 0 28px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.7;">
+  <thead>
+    <tr>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 11%;">버전</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 16%;">공개 (한국)</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 73%;">핵심 내용</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">0.174.0</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">12-04 11:12</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex --cloud</code>·<code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">resume --cloud</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--env &lt;ENV_ID&gt;</code>, Agent Command Center 도킹, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/status</code> 탭 보고서</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">0.175.0</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">12-09 11:00</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex exec --cloud</code>(JSON·재개), <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/diff</code> 작업 트리 전체, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex cloud</code>·<code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex apply</code> 제거, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">-c</code>/<code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--config</code> 폐기</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">0.176.0</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">12-11 04:58</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">승인 요청 기본 수동 검토(<code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">approvals_reviewer</code>), 보관 채팅 검색, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex exec --json</code> 메시지 단계·서브에이전트 생성</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">0.177.0</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">12-11 09:37</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">OpenTelemetry 게이트웨이 내보내기, Cloud <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/plugins</code> 검색·멘션, 대화 전환 시 출력·편집 상태 유지</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">0.177.3</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">12-12 08:31</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">gpt-6.3-astra</code> 번들 카탈로그 기본 모델, Amazon Bedrock·Google Vertex AI 지원</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">0.178.0</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">12-16 07:19</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">새 채팅 Astra 기본, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/status</code> 월 지출·70%·85% 경고, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex exec --json</code> 확장, 스레드 전환 권한 유지</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">0.179.0</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">12-18 08:07</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">샌드박스 밖 재시도 별도 승인, 심볼릭 링크 읽기 전용 유지, Cloud 스레드 보고서 공유 동의</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div style="background: #fffaf0; border-left: 4px solid #dd6b20; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #c05621;">공식 문서가 아직 체인지로그를 따라오지 못했어요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;">12월 21일 오전 기준 CLI 레퍼런스에는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--cloud</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--env</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">exec --cloud</code>가 아직 없어요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/status</code> 월별 지출과 70%·85% 경고, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">exporter = &quot;gateway&quot;</code>도 문서에 안 보여요.<br>
+  0.179.0의 샌드박스 재시도 승인과 심볼릭 링크 제한도 릴리스 노트에만 있어요.<br>
+  이 글은 GitHub 릴리스 노트 원문과 CLI 소스, 공개 PR 설명을 기준으로 썼어요.<br>
+  공식 문서에 있는 항목은 따로 표시했어요.</p>
+</div>
+<div style="background: #ebf8ff; border-left: 4px solid #3182ce; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #2b6cb0;">0.176.0은 체인지로그 목록에서 빠져 있어요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">rust-v0.176.0</code> 태그와 npm 배포 기록은 12월 11일 오전 4시 58분에 있어요.<br>
+  그런데 learn.chatgpt.com 체인지로그 목록에는 0.176.1만 보여요.<br>
+  그래서 0.176.0 변경점은 GitHub 태그의 릴리스 노트를 직접 열어 확인했어요.</p>
+</div>
+
+<div style="margin: 46px 0 18px 0;">
+  <h2 style="margin: 0; font-size: 1.36em; font-weight: 800; color: #2b6cb0; line-height: 1.5; letter-spacing: -0.4px; border-bottom: 2px solid #ebf8ff; padding-bottom: 10px;"><span style="display: inline-block; margin-right: 10px; padding: 4px 10px; border-radius: 8px; background: #2b6cb0; color: #ffffff; font-size: 0.6em; font-weight: 800; letter-spacing: 1px; vertical-align: 0.24em;">02</span>GPT-6.3 Astra는 언제 기본이 됐고 12월 23일에는 무엇이 자동으로 바뀌나요</h2>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">GPT-6.3 Astra는 2026년 12월 11일 ChatGPT·Codex·API에 공개된 모델이에요.<br>
+  API 모델 이름은 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">gpt-6.3-astra</code>이고, Codex에서는 앱 모델 선택기나 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/model</code>로 골라요.<br>
+  0.177.3부터 번들 카탈로그의 기본 모델이 됐어요.<br>
+  같은 판에서 Amazon Bedrock과 Google Vertex AI 지원도 함께 들어왔어요.<br>
+  Bedrock과 Vertex AI에서는 텍스트와 이미지 입력만 열려요.<br>
+  Persistent 추론 옵션은 숨겨져요.<br>
+  Vertex AI에서는 Fast 모드도 보이지 않아요.</p>
+<div style="overflow-x: auto; margin: 8px 0 28px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.7;">
+  <thead>
+    <tr>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 20%;">구분</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 80%;">내용</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">기본 모델</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">0.177.3부터 번들 카탈로그 기본. Bedrock은 글로벌·미국 크로스 리전 프로필 포함, Vertex AI는 최우선 순위</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">새 채팅</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">0.178.0부터 모델을 따로 정하지 않은 소비자·기업 계정 새 채팅은 GPT-6.3 Astra</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">기본 추론 강도</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">소비자·비즈니스 계정은 Light, 그 밖의 워크스페이스 계정은 GPT-6.2 Sol Medium</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">기존 스레드</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">소비자·비즈니스 스레드는 카탈로그 공개 시 자동 업그레이드, Enterprise는 사용자가 직접 켜야 해요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">보존 규칙</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">예전 모델을 저장하면 자동 업그레이드에서 빠지고, 한 스레드에서 예전 모델로 돌리면 그 스레드는 대상에서 빠져요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">컨텍스트</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">Codex 기본 272,000토큰, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">model_context_window</code>로 최대 872,000토큰</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">12월 23일부터는 기존 스레드의 모델이 자동으로 바뀌어요.<br>
+  Codex는 12월 2일 GPT-5.6 Sol과 GPT-5.6 Terra를 모델 선택기에서 뺐어요.<br>
+  다음 메시지를 보내는 시점에 GPT-5.6 Sol은 GPT-6.2 Sol로 바뀌어요.<br>
+  GPT-5.6 Terra는 GPT-6.1 Terra로 바뀌어요.<br>
+  예외는 OpenAI 모델 릴리스 노트에 따로 적혀 있어요.<br>
+  Daybreak Blue와 아랍에미리트 추론 거주지 워크스페이스가 예외로 안내돼요.</p>
+<div style="overflow-x: auto; margin: 8px 0 28px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.7;">
+  <thead>
+    <tr>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 30%;">기존 모델</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 28%;">바뀌는 모델</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 42%;">비고</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">GPT-5.6 Sol</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">GPT-6.2 Sol</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">12월 2일 선택기에서 제거</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">GPT-5.6 Terra</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">GPT-6.1 Terra</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">12월 2일 선택기에서 제거</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">예외</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">Model Release Notes</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">Daybreak Blue·UAE 추론 거주지 워크스페이스</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div style="background: #ebf8ff; border-left: 4px solid #3182ce; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #2b6cb0;">Try in this thread는 저장된 기본값을 바꾸지 않아요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;">0.178.0은 새 채팅에서 Astra를 한 스레드에서만 써 보는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">Try in this thread</code>를 띄워요.<br>
+  이걸 골라도 저장된 기본 모델은 그대로예요.<br>
+  기존 스레드에서 예전 모델로 돌리면 그 스레드는 자동 업그레이드 대상에서 빠져요.<br>
+  기본값을 바꾸려면 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/model</code>에서 모델을 고르거나 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">config.toml</code>의 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">model</code>을 직접 적어요.</p>
+</div>
+
+<div style="margin: 46px 0 18px 0;">
+  <h2 style="margin: 0; font-size: 1.36em; font-weight: 800; color: #2b6cb0; line-height: 1.5; letter-spacing: -0.4px; border-bottom: 2px solid #ebf8ff; padding-bottom: 10px;"><span style="display: inline-block; margin-right: 10px; padding: 4px 10px; border-radius: 8px; background: #2b6cb0; color: #ffffff; font-size: 0.6em; font-weight: 800; letter-spacing: 1px; vertical-align: 0.24em;">03</span>기존 스크립트와 설정에서 모델을 고정하는 방법은 무엇인가요</h2>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">스크립트나 CI에서 모델을 고정할 때는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--model</code> 또는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">-m</code>을 쓰면 돼요.<br>
+  한 번 실행에만 적용하고 싶으면 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex -m gpt-6.3-astra</code>처럼 붙여요.<br>
+  비대화형 실행은 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex exec -m gpt-6.2-sol &quot;작업&quot;</code>처럼 쓰면 돼요.<br>
+  항상 같은 모델을 쓰려면 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">~/.codex/config.toml</code>의 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">model</code>에 적어요.<br>
+  프로젝트별로 나누려면 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">.codex/config.toml</code>이나 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--profile 이름</code> 파일을 써요.<br>
+  0.175.0부터 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">-c</code>와 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--config</code>는 폐기 예정이고 레거시 키만 받아요.<br>
+  그래서 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">-c model=...</code> 대신 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">-m</code>이나 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">config.toml</code>에 적는 게 안전해요.</p>
+<div style="background: #0f172a; border-radius: 10px; margin: 6px 0 24px 0; overflow-x: auto;">
+  <div style="padding: 10px 16px; border-bottom: 1px solid #1e293b; font-size: 0.74em; font-weight: 800; letter-spacing: 1.6px; color: #94a3b8;">config.toml과 프로필로 모델 고정</div>
+  <pre style="margin: 0; padding: 16px 18px; color: #e2e8f0; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 0.88em; line-height: 1.8; white-space: pre; overflow-x: auto;"><code><span style="color: #64748b;"># ~/.codex/config.toml — 기본 모델과 추론 강도</span>
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
+model_context_window = 872000   <span style="color: #64748b;"># Astra·Sol 공통 최대치</span>
+
+<span style="color: #64748b;"># ~/.codex/review.config.toml — --profile review로 불러요</span>
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+</code></pre>
+</div>
+<div style="background: #0f172a; border-radius: 10px; margin: 6px 0 24px 0; overflow-x: auto;">
+  <div style="padding: 10px 16px; border-bottom: 1px solid #1e293b; font-size: 0.74em; font-weight: 800; letter-spacing: 1.6px; color: #94a3b8;">한 번 실행과 스크립트에서 모델 고정</div>
+  <pre style="margin: 0; padding: 16px 18px; color: #e2e8f0; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 0.88em; line-height: 1.8; white-space: pre; overflow-x: auto;"><code><span style="color: #64748b;"># 한 번만 Astra로 실행</span>
+codex -m gpt-6.3-astra
+
+<span style="color: #64748b;"># 비대화형 실행에 모델 지정</span>
+codex exec -m gpt-6.2-sol "현재 변경 사항을 리뷰해 줘"
+
+<span style="color: #64748b;"># 프로필 파일로 설정 묶어서 쓰기</span>
+codex --profile review
+codex exec --profile review "이 PR을 리뷰해 줘"
+
+<span style="color: #64748b;"># 0.175.0부터 폐기된 방식 — 쓰지 마세요</span>
+<span style="color: #64748b;"># codex -c model='"gpt-6.2-sol"'</span>
+</code></pre>
+</div>
+<div style="overflow-x: auto; margin: 8px 0 28px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.7;">
+  <thead>
+    <tr>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 26%;">방법</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 30%;">범위</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 44%;">예시</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">-m</code> / <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--model</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">그 실행 한 번</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex exec -m gpt-6.3-astra &quot;...&quot;</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">model</code> (config.toml)</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">사용자 전체 기본</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">~/.codex/config.toml</code>의 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">model</code> 키</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">.codex/config.toml</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">신뢰한 프로젝트 안</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">저장소 루트에 두면 프로젝트 설정으로 읽혀요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--profile</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">이름 붙인 설정 묶음</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">~/.codex/review.config.toml</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">-c</code> / <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--config</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">레거시 키만 (0.175+)</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">모델 지정에는 쓰지 않기</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div style="background: #fffaf0; border-left: 4px solid #dd6b20; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #c05621;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">-c</code>와 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--config</code>는 이제 레거시 키만 받아요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;">0.175.0이 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">-c</code>와 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--config</code>를 폐기 예정으로 바꾸고 고정된 레거시 키 목록만 허용하게 했어요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--strict-config</code> 없이도 모르는 키는 거부돼요.<br>
+  모델·추론 강도·컨텍스트 창은 전용 플래그나 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">config.toml</code>, 프로필 파일로 고정하는 게 맞아요.</p>
+</div>
+<div style="background: #ebf8ff; border-left: 4px solid #3182ce; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #2b6cb0;">resume·fork는 저장된 모델과 강도를 유지해요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;">0.178.0부터 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex exec resume</code>·<code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">fork</code>는 저장된 설정을 이어 써요.<br>
+  모델, 프로바이더, 추론 강도를 따로 지정하지 않으면 그대로예요.<br>
+  파이프 입력은 명시한 프롬프트 뒤에 붙어요.<br>
+  실행 중인 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/goal</code> 스레드는 후속 턴이 끝날 때까지 기다려요.</p>
+</div>
+
+<div style="margin: 46px 0 18px 0;">
+  <h2 style="margin: 0; font-size: 1.36em; font-weight: 800; color: #2b6cb0; line-height: 1.5; letter-spacing: -0.4px; border-bottom: 2px solid #ebf8ff; padding-bottom: 10px;"><span style="display: inline-block; margin-right: 10px; padding: 4px 10px; border-radius: 8px; background: #2b6cb0; color: #ffffff; font-size: 0.6em; font-weight: 800; letter-spacing: 1px; vertical-align: 0.24em;">04</span>codex --cloud와 codex exec --cloud, 클라우드 작업을 스크립트로 돌리는 법</h2>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">0.174.0은 터미널에서 바로 Codex Cloud 세션을 여는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex --cloud</code>를 넣었어요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex resume --cloud</code>로 기존 클라우드 스레드를 다시 열어요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--env &lt;ENV_ID&gt;</code>로 저장 환경을 골라요.<br>
+  터미널은 프로젝트마다 마지막에 고른 환경을 기억해요.<br>
+  0.175.0은 스크립트용 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex exec --cloud</code>를 추가했어요.<br>
+  프롬프트를 제출하고, 클라우드 스레드를 재개하고, 결과를 JSON으로 흘려보낼 수 있어요.<br>
+  작업 디렉터리의 GitHub 원격 주소로 프로젝트를 추론하고, 환경을 지정하면 그 환경에서 시작해요.<br>
+  이미지 첨부와 사람이 읽는 출력, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--json</code> 출력도 지원해요.<br>
+  다만 스레드가 승인이나 사용자 입력을 요구하면 오류로 끝나요.</p>
+<div style="background: #0f172a; border-radius: 10px; margin: 6px 0 24px 0; overflow-x: auto;">
+  <div style="padding: 10px 16px; border-bottom: 1px solid #1e293b; font-size: 0.74em; font-weight: 800; letter-spacing: 1.6px; color: #94a3b8;">클라우드 세션 열기·스크립트 실행</div>
+  <pre style="margin: 0; padding: 16px 18px; color: #e2e8f0; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 0.88em; line-height: 1.8; white-space: pre; overflow-x: auto;"><code><span style="color: #64748b;"># 터미널에서 클라우드 세션 시작 (저장 환경 지정)</span>
+codex --cloud --env &lt;ENV_ID&gt;
+
+<span style="color: #64748b;"># 기존 클라우드 스레드 다시 열기</span>
+codex resume --cloud
+
+<span style="color: #64748b;"># 스크립트에서 클라우드 작업 제출, JSONL로 결과 받기</span>
+codex exec --cloud --json "테스트 실패 원인을 찾아 수정해 줘"
+
+<span style="color: #64748b;"># 기존 클라우드 스레드 이어서 실행</span>
+codex exec --cloud resume &lt;THREAD_ID&gt; "실패한 테스트를 다시 돌려 줘"
+</code></pre>
+</div>
+<div style="background: #fffaf0; border-left: 4px solid #dd6b20; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #c05621;">레거시 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex cloud</code>·<code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex apply</code>가 사라졌어요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;">0.175.0은 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex cloud</code>와 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex apply</code> 명령을 제거했어요.<br>
+  이제 비대화형 클라우드 실행은 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex exec --cloud</code>로 해야 해요.<br>
+  루트 명령 자리에서 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">cloud</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">cloud-tasks</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">apply</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">a</code>는 폐기된 이름으로 거부돼요.<br>
+  그 단어를 프롬프트로 쓰려면 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex -- apply</code>처럼 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--</code> 뒤에 붙여요.<br>
+  CI에 예전 명령이 남아 있으면 함께 고쳐야 해요.</p>
+</div>
+<div style="overflow-x: auto; margin: 8px 0 28px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.7;">
+  <thead>
+    <tr>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 40%;">예전 사용</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 60%;">지금 방법</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex cloud</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex --cloud</code> 또는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex agents --cloud</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex cloud exec ...</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex exec --cloud &quot;...&quot;</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">기존 클라우드 작업 이어가기</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex resume --cloud</code> 또는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex exec --cloud resume &lt;THREAD_ID&gt;</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex apply</code>로 diff 적용</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">명령이 제거됨. 변경은 git diff나 패치 파일로 직접 확인</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div style="background: #fffaf0; border-left: 4px solid #dd6b20; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #c05621;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--cloud</code>에는 로컬 실행 옵션을 붙일 수 없어요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--cloud</code>는 대화형 세션, agents, resume, fork, exec에서만 돼요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--oss</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--profile</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--sandbox</code>처럼 로컬 실행 플래그는 못 써요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--add-dir</code>와 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--worktree</code>도 같이 쓸 수 없어요.<br>
+  자동 검토나 승인 우회 플래그도 붙일 수 없어요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">exec --cloud</code>에는 승인 정책이나 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--search</code>도 못 붙어요.<br>
+  클라우드는 서버가 권한과 웹 검색을 관리하기 때문이에요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--env</code>는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--cloud</code> 없이 쓰면 오류가 나요.<br>
+  resume·fork에서는 환경과 모델을 클라우드가 정해서 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--env</code>나 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">-m</code>을 거부해요.</p>
+</div>
+<div style="background: #ebf8ff; border-left: 4px solid #3182ce; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #2b6cb0;">0.177~0.179의 클라우드 편의 기능</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;">0.177.0은 클라우드에서 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/plugins</code>로 설치된 ChatGPT 플러그인을 찾고 자동완성으로 불러줘요.<br>
+  0.178.0은 클라우드 채팅에서 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">$</code>로 스킬을 골라요.<br>
+  업로드한 스킬, 내장 ChatGPT 스킬, 설치된 플러그인 스킬이 대상이에요.<br>
+  0.179.0은 agents 개요에서 클라우드 작업을 핀으로 고정해요.<br>
+  보고서에 클라우드 스레드 기록을 올릴 때는 스레드별 동의를 받아요.</p>
+</div>
+
+<div style="margin: 46px 0 18px 0;">
+  <h2 style="margin: 0; font-size: 1.36em; font-weight: 800; color: #2b6cb0; line-height: 1.5; letter-spacing: -0.4px; border-bottom: 2px solid #ebf8ff; padding-bottom: 10px;"><span style="display: inline-block; margin-right: 10px; padding: 4px 10px; border-radius: 8px; background: #2b6cb0; color: #ffffff; font-size: 0.6em; font-weight: 800; letter-spacing: 1px; vertical-align: 0.24em;">05</span>/status 월별 지출과 70%·85% 경고, OpenTelemetry 게이트웨이 내보내기는?</h2>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">0.178.0은 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/status</code>에 월별 지출을 보여 줘요.<br>
+  지원되는 프로바이더와 게이트웨이의 월 사용액과 한도를 보여 주는 방식이에요.<br>
+  월 한도의 70%와 85%에 닿으면 TUI가 대화 화면에 경고를 띄워요.<br>
+  한 번 새로고침에 두 기준을 넘으면 더 높은 경고만 보여 줘요.<br>
+  같은 프로바이더·한도·정산 기간이면 스레드를 옮겨도 경고 이력을 기억해요.<br>
+  입력창에는 남은 비율이 표시돼요.<br>
+  0.174.0의 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/status</code>는 탭으로 나뉜 보고서이고, 라이브 사용량·한도·확인된 권한을 보여 줘요.<br>
+  0.175.0은 커스텀 프로바이더의 한도도 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/status</code>에 넣었어요.</p>
+<div style="background: #0f172a; border-radius: 10px; margin: 6px 0 24px 0; overflow-x: auto;">
+  <div style="padding: 10px 16px; border-bottom: 1px solid #1e293b; font-size: 0.74em; font-weight: 800; letter-spacing: 1.6px; color: #94a3b8;">OpenTelemetry를 관리 게이트웨이로 내보내기</div>
+  <pre style="margin: 0; padding: 16px 18px; color: #e2e8f0; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 0.88em; line-height: 1.8; white-space: pre; overflow-x: auto;"><code><span style="color: #64748b;"># ~/.codex/config.toml — 0.177.0+</span>
+[otel]
+exporter = "gateway"          <span style="color: #64748b;"># 로그: 관리 게이트웨이로 바이너리 OTLP/HTTP</span>
+metrics_exporter = "gateway"  <span style="color: #64748b;"># 지표</span>
+trace_exporter = "gateway"    <span style="color: #64748b;"># 트레이스</span>
+</code></pre>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">0.177.0은 관리 게이트웨이의 OAuth 로그인을 그대로 써서 OTel 신호를 내보내요.<br>
+  신호를 게이트웨이로 보내려면 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">[otel]</code> 설정에 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">&quot;gateway&quot;</code>를 적어요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">exporter</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">metrics_exporter</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">trace_exporter</code>가 각각 대상이에요.<br>
+  전송은 바이너리 OTLP/HTTP이고, 추론을 다른 프로바이더가 처리해도 저장된 게이트웨이 자격으로 나가요.<br>
+  게이트웨이 내보내기는 관리 OAuth 탐색을 기다려요.<br>
+  정책이 켜지면 app server가 내보내기를 다시 불러와요.<br>
+  백그라운드 내보내기는 기존 로그인을 쓰고, HTTP 401이면 자격을 한 번 갱신해 같은 배치를 다시 보내요.<br>
+  요청은 설정한 신호 엔드포인트에 자격을 묶고 리다이렉트를 끄게 돼 있어요.</p>
+<div style="overflow-x: auto; margin: 8px 0 28px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.7;">
+  <thead>
+    <tr>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 19%;">항목</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 40%;">바뀐 점</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 41%;">조건·메모</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/status</code> 월 지출</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">지원 프로바이더·게이트웨이의 월 사용액 표시</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">0.178.0. 커스텀 프로바이더(0.175)·관리 게이트웨이(0.178) 지원</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">70%·85% 경고</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">월 한도에 가까워지면 대화창 경고와 입력창 남은 비율</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">유한한 월 USD 한도에만 적용, 상위 기준만 표시</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">경고 기억</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">같은 프로바이더·한도·정산 기간이면 스레드 간 이력 공유</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">한도나 기간이 바뀌면 새로 계산</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">exporter = &quot;gateway&quot;</code></td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">관리 게이트웨이로 OTel 로그·지표·트레이스 내보내기</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">0.177.0. 게이트웨이 OAuth 필요, 401 시 1회 재전송</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div style="background: #fffaf0; border-left: 4px solid #dd6b20; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #c05621;">지출 경고는 모든 계정에 뜨지 않아요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;">경고는 월별 USD 한도가 있는 유한 한도를 보고해 주는 프로바이더나 게이트웨이에서만 떠요.<br>
+  한도가 없는 계정은 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/status</code>에 사용액만 보여요.<br>
+  이 경고와 월 지출 표시는 12월 21일 기준 공식 문서 본문에 아직 없고 릴리스 노트와 소스에만 있어요.</p>
+</div>
+
+<div style="margin: 46px 0 18px 0;">
+  <h2 style="margin: 0; font-size: 1.36em; font-weight: 800; color: #2b6cb0; line-height: 1.5; letter-spacing: -0.4px; border-bottom: 2px solid #ebf8ff; padding-bottom: 10px;"><span style="display: inline-block; margin-right: 10px; padding: 4px 10px; border-radius: 8px; background: #2b6cb0; color: #ffffff; font-size: 0.6em; font-weight: 800; letter-spacing: 1px; vertical-align: 0.24em;">06</span>codex exec --json은 툴콜·훅·서브에이전트 활동까지 잡히나요</h2>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">0.178.0은 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex exec --json</code>이 빠뜨리던 이벤트를 채웠어요.<br>
+  도구 이름만 담는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">tool_call</code> 항목이 생겨서, 전용 항목이 없는 도구 시도도 보여요.<br>
+  인자와 결과는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">tool_call</code>에 넣지 않아요.<br>
+  훅 프롬프트는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">hook_prompt</code>, 서브에이전트 활동은 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">sub_agent_activity</code> 항목으로 와요.<br>
+  함수 호출 결과와 협업 도구 호출, 중단 상태도 함께 보고돼요.<br>
+  경고는 기존 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">error</code> 항목에 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">&quot;severity&quot;: &quot;warning&quot;</code>을 붙여 오류와 구분해요.<br>
+  0.176.0은 에이전트 메시지의 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">phase</code>와 서브에이전트 생성 이벤트를 먼저 넣었어요.</p>
+<div style="background: #0f172a; border-radius: 10px; margin: 6px 0 24px 0; overflow-x: auto;">
+  <div style="padding: 10px 16px; border-bottom: 1px solid #1e293b; font-size: 0.74em; font-weight: 800; letter-spacing: 1.6px; color: #94a3b8;">codex exec --json 결과 다루기</div>
+  <pre style="margin: 0; padding: 16px 18px; color: #e2e8f0; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 0.88em; line-height: 1.8; white-space: pre; overflow-x: auto;"><code><span style="color: #64748b;"># JSONL 스트림에서 이벤트 유형만 보기</span>
+codex exec --json "테스트를 고쳐 줘" | jq -r '.type'
+
+<span style="color: #64748b;"># 완료된 항목의 유형과 도구 이름 보기</span>
+codex exec --json "테스트를 고쳐 줘" \
+  | jq -c 'select(.type == "item.completed") | {type: .item.type, tool: .item.tool}'
+
+<span style="color: #64748b;"># 이벤트는 파일로, 마지막 응답은 따로 받기</span>
+codex exec --json -o last.txt "테스트를 고쳐 줘" &gt; events.jsonl
+</code></pre>
+</div>
+<div style="overflow-x: auto; margin: 8px 0 28px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.7;">
+  <thead>
+    <tr>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 20%;">구분</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 80%;">값</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">이벤트</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">thread.started</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">turn.started</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">turn.completed</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">turn.failed</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">item.started</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">item.updated</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">item.completed</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">error</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">에이전트 항목</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">agent_message</code>(0.176부터 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">phase</code>), <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">reasoning</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">도구 항목</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">command_execution</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">file_change</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">mcp_tool_call</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">tool_call</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">web_search</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">todo_list</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">협업·훅</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">hook_prompt</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">sub_agent_activity</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">collab_tool_call</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">function_call_output</code></td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">경고</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">error</code> 항목의 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">severity: &quot;warning&quot;</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div style="background: #ebf8ff; border-left: 4px solid #3182ce; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #2b6cb0;">JSONL 소비자는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">error</code>만 오류로 세면 안 돼요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;">0.178.0 전에는 경고와 오류가 같은 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">error</code> 항목으로 왔어요.<br>
+  이제 경고에는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">severity: &quot;warning&quot;</code>이 붙어요.<br>
+  실패 판정 때는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">severity</code>가 없는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">error</code> 항목을 봐요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">turn.failed</code> 이벤트와 종료 코드도 함께 확인해요.<br>
+  <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">tool_call</code>은 도구 이름만 있고 인자·결과는 없어요.</p>
+</div>
+
+<div style="margin: 46px 0 18px 0;">
+  <h2 style="margin: 0; font-size: 1.36em; font-weight: 800; color: #2b6cb0; line-height: 1.5; letter-spacing: -0.4px; border-bottom: 2px solid #ebf8ff; padding-bottom: 10px;"><span style="display: inline-block; margin-right: 10px; padding: 4px 10px; border-radius: 8px; background: #2b6cb0; color: #ffffff; font-size: 0.6em; font-weight: 800; letter-spacing: 1px; vertical-align: 0.24em;">07</span>샌드박스 재시도 승인과 심볼릭 링크 제한, 0.179.0 보안 변경점은?</h2>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">0.179.0은 샌드박스 밖으로 나가는 재시도를 따로 승인받게 했어요.<br>
+  샌드박스 안에서 실행을 허락받은 명령이라도, 제한을 풀고 다시 돌릴 때는 새 승인이 필요해요.<br>
+  원래 질문에 늦게 온 응답을 재시도 승인으로 착각하던 문제도 막았어요.<br>
+  재시도에는 별도 승인 ID가 붙고, 권한 훅에는 상승된 권한이 필요하다고 알려 줘요.<br>
+  재시도를 거절하면 원래 종료 코드와 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">Command denied by sandbox</code>를 돌려줘요.<br>
+  심볼릭 링크를 통한 읽기 전용 우회도 막았어요.<br>
+  Linux에서는 쓰기 가능한 바인드의 실제 대상 아래 읽기 전용 규칙을 적용해요.<br>
+  macOS에서는 중간 심볼릭 링크 교체를 막고, 설정 경로와 해석 경로 모두에서 거부 규칙을 확인해요.</p>
+<div style="overflow-x: auto; margin: 8px 0 28px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.7;">
+  <thead>
+    <tr>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 12%;">버전</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 56%;">변경</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 32%;">비고</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">0.174.0</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">읽기 전용 채팅이 재개 후에도 제한 유지, Linux·Windows 샌드박스가 심볼릭 링크·정션 경로에도 파일 제한 적용</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">읽기 전용 세션 보호</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">0.175.0</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--approve-for-me</code>가 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/new</code>·<code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/resume</code>으로 이어지지 않게 첫 대화로 범위 축소</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">자동 승인 전파 차단</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">0.176.0</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">승인 요청이 기본으로 사용자에게로, 자동 검토는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">approvals_reviewer</code>로만 켜요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">0.176.0부터 수동 검토가 기본</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">0.177.0</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">훅이 제어한 셸·패치 인자가 모델 메타데이터로 새지 않게 막고, 워커 재개 때 샌드박스 메타데이터 보호 유지</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">#66517·#66576</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">0.178.0</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">쓰기 폴더가 겹쳐도 보호된 워크스페이스 메타데이터는 읽기 전용 유지, Unix에서 로컬 MCP 자식 프로세스 정리</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">#66733·#66779</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">0.179.0</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">샌드박스 밖 재시도 별도 승인, 심볼릭 링크 읽기 전용 제한 유지, Cloud 스레드 보고서 공유 동의</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">#67933·#68036·#67680</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div style="background: #fffaf0; border-left: 4px solid #dd6b20; border-radius: 6px; padding: 16px 20px; margin: 28px 0;">
+  <p style="margin: 0 0 8px 0; font-size: 1em; font-weight: 800; color: #c05621;">0.176.0부터 승인 요청이 기본으로 사람에게 와요</p>
+  <p style="margin: 0; font-size: 0.99em; line-height: 1.9; color: #2d3748;">0.176.0은 승인 요청을 기본으로 사용자에게 보내요.<br>
+  OpenAI 세션의 workspace-write 권한도 포함이에요.<br>
+  자동 검토를 계속 쓰려면 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">approvals_reviewer = &quot;auto_review&quot;</code>를 설정해요.<br>
+  관리 요구 사항으로 지정해도 돼요.<br>
+  데스크톱 앱은 설정을 고르지 않았거나 워크스페이스 정책이 없으면 여전히 자동 검토를 기본으로 써요.</p>
+</div>
+<div style="background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 10px; padding: 20px 24px; margin: 28px 0;">
+  <p style="font-size: 1.06em; font-weight: 800; color: #1e3a8a; margin: 0 0 10px 0;">0.179.0 보안 변경, 이렇게 막혔어요</p>
+  <ul style="margin: 0; padding-left: 4px; list-style: none; font-size: 1em; line-height: 1.9; color: #2d3748;">
+    <li style="margin: 0 0 6px 0;">✔ 샌드박스 밖 재시도를 원래 승인으로 덮지 않고 별도 승인 ID를 요구해요</li>
+    <li style="margin: 0 0 6px 0;">✔ 거절되면 원래 종료 코드와 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">Command denied by sandbox</code>를 돌려줘요</li>
+    <li style="margin: 0 0 6px 0;">✔ Linux는 별칭이 걸린 쓰기 바인드의 실제 경로 아래 읽기 전용 규칙을 적용해요</li>
+    <li style="margin: 0 0 6px 0;">✔ macOS는 중간 심볼릭 링크 교체를 막고 설정·해석 경로 모두에서 거부를 확인해요</li>
+    <li style="margin: 0;">✔ Cloud 보고서에는 스레드별 동의가 있어야 기록이 올라가요</li>
+  </ul>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">그 밖에 0.179.0은 MCP HTTP 시작 실패 뒤 다음 턴에서 도구를 복구해요.<br>
+  Cloud 재연결 뒤 중복·불완전 답변이 보이던 문제도 고쳤어요.<br>
+  WSL에서 PNG 전용 클립보드 이미지 붙여넣기와 마우스 휠 스크롤도 고쳐졌어요.<br>
+  Linux ARM64에는 Alpine에서도 검색이 되는 정적 ripgrep을 번들했어요.<br>
+  한 턴 안의 HTTP 연결은 재사용해 연결 준비 비용을 줄였어요.</p>
+
+<p style="text-align:center; margin:0 0 8px;">[##_Image|kage@cwyng4/dJMcabthvi8/AAAAAAAAAAAAAAAAAAAAAOF_eWa1OWA4z5QIFmvEJMfD96fULWt1xDsyOY6z-oBJ/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=ozYBh9GEEQct6cXoh%2FCqnKsWu%2Fk%3D|CDM|1.3|{"originWidth":1600,"originHeight":900,"style":"alignCenter","filename":"20261221-it-ai-codex-features.png"}_##]</p>
+<p style="text-align:center; font-size:0.9em; color:#64748b; margin:8px 0 28px;">0.174~0.179 핵심 기능 카드</p>
+
+
+<p style="text-align:center; margin:0 0 8px;">[##_Image|kage@bWa0lE/dJMcabNNfcy/AAAAAAAAAAAAAAAAAAAAAKjmGbMeSQHJ6e3EltXjYjH5a1Pm0K-uLE58hgWzcmoU/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=gsWe5XGVxmIR7sJdIvdKKbi%2BDvU%3D|CDM|1.3|{"originWidth":1600,"originHeight":900,"style":"alignCenter","filename":"20261221-it-ai-codex-checklist.png"}_##]</p>
+<p style="text-align:center; font-size:0.9em; color:#64748b; margin:8px 0 28px;">업그레이드·마이그레이션 체크리스트 카드</p>
+
+
+<div style="margin: 46px 0 18px 0;">
+  <h2 style="margin: 0; font-size: 1.36em; font-weight: 800; color: #2b6cb0; line-height: 1.5; letter-spacing: -0.4px; border-bottom: 2px solid #ebf8ff; padding-bottom: 10px;"><span style="display: inline-block; margin-right: 10px; padding: 4px 10px; border-radius: 8px; background: #2b6cb0; color: #ffffff; font-size: 0.6em; font-weight: 800; letter-spacing: 1px; vertical-align: 0.24em;">08</span>업그레이드 전에 확인할 것과 자주 나오는 질문 Q&amp;A</h2>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">먼저 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex --version</code>으로 지금 설치된 판을 확인해요.<br>
+  업데이트는 설치 방법에 맞게 한 줄로 해요.<br>
+  macOS·Linux는 공식 설치 스크립트를 다시 돌려요.<br>
+  npm이면 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">npm install -g @openai/codex@0.179.0</code>을 써요.</p>
+<div style="background: #0f172a; border-radius: 10px; margin: 6px 0 24px 0; overflow-x: auto;">
+  <div style="padding: 10px 16px; border-bottom: 1px solid #1e293b; font-size: 0.74em; font-weight: 800; letter-spacing: 1.6px; color: #94a3b8;">설치·업데이트·버전 확인</div>
+  <pre style="margin: 0; padding: 16px 18px; color: #e2e8f0; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 0.88em; line-height: 1.8; white-space: pre; overflow-x: auto;"><code><span style="color: #64748b;"># 지금 버전 확인</span>
+codex --version
+
+<span style="color: #64748b;"># macOS / Linux 스탠드얼론 설치·업데이트</span>
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+
+<span style="color: #64748b;"># npm으로 설치·업데이트</span>
+npm install -g @openai/codex@0.179.0
+
+<span style="color: #64748b;"># Homebrew</span>
+brew upgrade --cask codex
+</code></pre>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">12월 21일 오전 npm 최신 태그는 0.179.0이에요.<br>
+  아직 업데이트하지 않았다면 다음 여섯 가지를 먼저 확인해요.</p>
+<div style="background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 10px; padding: 20px 24px; margin: 28px 0;">
+  <p style="font-size: 1.06em; font-weight: 800; color: #1e3a8a; margin: 0 0 10px 0;">업그레이드 전에 볼 6가지</p>
+  <ul style="margin: 0; padding-left: 4px; list-style: none; font-size: 1em; line-height: 1.9; color: #2d3748;">
+    <li style="margin: 0 0 6px 0;">✔ <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex --version</code>과 npm latest 0.179.0을 확인했나요</li>
+    <li style="margin: 0 0 6px 0;">✔ CI에 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex cloud</code>·<code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex apply</code>·<code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">-c model=</code>이 남아 있지 않나요</li>
+    <li style="margin: 0 0 6px 0;">✔ 12월 23일 자동 전환 대상(GPT-5.6 Sol·Terra) 스레드를 확인했나요</li>
+    <li style="margin: 0 0 6px 0;">✔ 스크립트의 모델을 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">-m</code>이나 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">config.toml</code>로 고정했나요</li>
+    <li style="margin: 0 0 6px 0;">✔ <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">approvals_reviewer</code>를 수동(<code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">user</code>)과 자동(<code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">auto_review</code>) 중 무엇으로 둘지 정했나요</li>
+    <li style="margin: 0;">✔ <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/status</code>의 월 지출과 70%·85% 경고 기준을 확인했나요</li>
+  </ul>
+</div>
+<p style="margin: 0 0 22px 0; font-size: 1.03em; line-height: 1.95; color: #2d3748; letter-spacing: -0.15px;">자주 나오는 질문만 표로 정리했어요.<br>
+  기준은 2026년 12월 21일 오전 릴리스 노트와 공식 문서예요.</p>
+<div style="overflow-x: auto; margin: 8px 0 28px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.7;">
+  <thead>
+    <tr>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 32%;">질문</th>
+      <th style="background: #2b6cb0; color: #ffffff; font-weight: 800; text-align: left; padding: 12px 12px; border: 1px solid #2b6cb0; width: 68%;">답</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">12월 23일에 기존 스레드가 강제로 바뀌나요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">GPT-5.6 Sol·Terra가 선택기에서 빠졌고, 12월 23일부터 그 스레드에서 다음 메시지를 보낼 때 GPT-6.2 Sol·GPT-6.1 Terra로 자동 전환돼요. Daybreak Blue와 UAE 추론 거주지 워크스페이스는 예외예요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex cloud</code> 명령이 안 돼요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">0.175.0에서 제거됐어요. <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex --cloud</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex resume --cloud</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex exec --cloud</code>로 바꿔요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">-c model=...</code>가 무시되거나 거부돼요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">0.175.0부터 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">-c</code>/<code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--config</code>는 레거시 키만 허용해요. <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">-m</code> 또는 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">config.toml</code>, <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--profile</code>을 써요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">codex exec --cloud</code>가 오류로 끝납니다</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">스레드가 승인이나 사용자 입력을 요구하거나 최종 답을 복구하지 못하면 오류로 끝나요. <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--sandbox</code>·<code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--search</code>·승인 정책을 같이 쓰지 않았는지도 봐요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">Astra 컨텍스트를 늘리려면</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;"><code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">config.toml</code>의 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">model_context_window</code>를 쓰면 돼요. Astra와 Sol 모두 최대 872,000토큰이에요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">Bedrock·Vertex AI에서 Persistent 추론이 안 보여요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">두 제공자가 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">disabled</code> 추론 강도를 지원하지 않아 0.177.3이 Persistent 추론 옵션을 숨겼어요. Vertex AI는 Fast 모드도 숨겨요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff; font-weight: 700; color: #1a202c;">70%·85% 경고가 안 보여요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #ffffff;">유한한 월 USD 한도를 알려 주는 프로바이더·게이트웨이에서만 떠요. 한도가 없으면 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">/status</code>에 사용액만 보여요</td>
+    </tr>
+    <tr>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; color: #1a202c;">문서에 <code style="padding: 1px 5px; border-radius: 4px; background: #edf2f7; color: #2b6cb0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.94em; word-break: keep-all; overflow-wrap: normal;">--cloud</code>가 안 보여요</td>
+      <td style="padding: 11px 12px; border: 1px solid #e2e8f0; background: #f8fafc;">12월 21일 기준 CLI 문서가 아직 0.174~0.175 변경을 반영하지 못했어요. 릴리스 노트와 소스의 플래그가 기준이에요</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div style="margin: 46px 0 18px 0;">
+  <h2 style="margin: 0; font-size: 1.36em; font-weight: 800; color: #2b6cb0; line-height: 1.5; letter-spacing: -0.4px; border-bottom: 2px solid #ebf8ff; padding-bottom: 10px;">공식 문서 바로가기</h2>
+</div>
+<ul style="margin: 6px 0 24px 0; padding: 0; list-style: none; font-size: 1.02em; line-height: 1.9; color: #2d3748;">
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://github.com/openai/codex/releases" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Codex CLI GitHub 릴리스</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://github.com/openai/codex/releases/tag/rust-v0.179.0" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Codex CLI v0.179.0 릴리스</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://github.com/openai/codex/releases/tag/rust-v0.178.0" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Codex CLI v0.178.0 릴리스</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://github.com/openai/codex/releases/tag/rust-v0.177.3" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Codex CLI v0.177.3 릴리스</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://github.com/openai/codex/releases/tag/rust-v0.177.0" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Codex CLI v0.177.0 릴리스</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://github.com/openai/codex/releases/tag/rust-v0.176.0" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Codex CLI v0.176.0 릴리스</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://github.com/openai/codex/releases/tag/rust-v0.175.0" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Codex CLI v0.175.0 릴리스</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://github.com/openai/codex/releases/tag/rust-v0.174.0" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Codex CLI v0.174.0 릴리스</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">ChatGPT &amp; Codex changelog</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://learn.chatgpt.com/docs/models" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">모델 문서 — GPT-6.3 Astra·GPT-5.6 은퇴</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://learn.chatgpt.com/docs/whats-new/gpt-63-astra" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">GPT-6.3 Astra 발표</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">GPT-6.2 Astra·Sol 발표</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Codex CLI 문서</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://learn.chatgpt.com/docs/non-interactive-mode" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">비대화형 모드 — codex exec</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://learn.chatgpt.com/docs/cloud" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Codex Cloud 개요</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://learn.chatgpt.com/docs/config-file/config-basic" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Config basics — config.toml</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://learn.chatgpt.com/docs/config-file/config-advanced" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Advanced Configuration — 프로필·파일</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://learn.chatgpt.com/docs/config-file/config-reference" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Configuration Reference — 키 목록</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://learn.chatgpt.com/docs/sandboxing" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Sandbox 문서</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://learn.chatgpt.com/docs/agent-approvals-security" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Agent approvals &amp; security</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://learn.chatgpt.com/docs/developer-commands?surface=cli" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">Developer commands — CLI 레퍼런스</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://developers.openai.com/codex/changelog" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">OpenAI Codex changelog (developers)</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://github.com/openai/codex/blob/main/codex-rs/utils/cli/src/cloud_options.rs" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">CLI 소스 — cloud_options.rs (--cloud·--env)</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://github.com/openai/codex/blob/main/codex-rs/tui/src/chatwidget/usage_notice.rs" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">TUI 소스 — usage_notice.rs (70·85 경고)</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://github.com/openai/codex/pull/67933" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">PR #67933 — 샌드박스 밖 재시도 별도 승인</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://github.com/openai/codex/pull/68036" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">PR #68036 — 심볼릭 링크 별칭 제한 유지</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://github.com/openai/codex/pull/65586" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">PR #65586 — codex exec --cloud</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://github.com/openai/codex/pull/66772" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">PR #66772 — 70%·85% 지출 경고</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://github.com/openai/codex/pull/66906" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">PR #66906 — codex exec --json 확장</a></li>
+  <li style="margin: 0 0 10px 0; padding-left: 16px; text-indent: -16px;"><span style="color: #3182ce; font-size: 0.86em; margin-right: 9px;">●</span><a href="https://registry.npmjs.org/@openai/codex" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; text-decoration: underline; font-weight: 600;">npm registry — @openai/codex 배포 시각·dist-tags</a></li>
+</ul>
+
+<div style="margin: 46px 0 0 0; padding: 22px 24px 14px 24px; border-radius: 10px; background: #f1f5f9; border: 1px solid #e2e8f0;">
+  <p style="margin: 0 0 14px 0; font-size: 0.72em; font-weight: 800; letter-spacing: 2.6px; color: #718096;">TAGS</p>
+  <p style="margin: 0; word-break: break-all;">
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#Codex CLI 0.179.0</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#Codex CLI 업데이트</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#OpenAI Codex</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#코덱스 CLI</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#Codex CLI 변경점</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#GPT-6.3 Astra</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#gpt-6.3-astra</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#GPT-5.6 Sol</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#GPT-5.6 Terra</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#GPT-6.2 Sol</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#GPT-6.1 Terra</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#12월 23일 모델 이관</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#codex --cloud</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#codex exec --cloud</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#codex resume --cloud</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#codex apply 제거</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#codex exec --json</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#tool_call 이벤트</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#hook_prompt</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#sub_agent_activity</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#/status 월별 지출</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#70% 85% 지출 경고</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#OpenTelemetry gateway</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#OTel 게이트웨이 내보내기</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#샌드박스 승인</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#심볼릭 링크 읽기 전용</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#approvals_reviewer</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#model_context_window</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#--config 폐기</span>
+    <span style="display: inline-block; margin: 0 6px 8px 0; padding: 7px 13px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #2b6cb0; font-size: 0.86em; font-weight: 600;">#Codex CLI 체크리스트</span>
+  </p>
+</div>
+<p style="margin: 18px 0 0 0; text-align: center; font-size: 0.8em; line-height: 1.7; color: #718096;">사실 확인 기준일 2026-12-21 · 릴리스 노트·공식 문서 기준이며 기능과 설정은 바뀔 수 있어요.</p>
+</div>
